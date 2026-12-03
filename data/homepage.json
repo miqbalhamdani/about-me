@@ -1,5 +1,5 @@
 {
-  "brand": "Iqbal Hamdani",
+  "brand": "IQBAL HAMDANI",
   "navCta": {
     "href": "/resume-iqbal-hamdani.pdf"
   },
@@ -7,22 +7,18 @@
     "eyebrow": "Iqbal Hamdani · Senior Frontend Engineer · Jakarta (GMT+7)",
     "title": "Senior frontend engineer for SaaS and enterprise products.",
     "subtitle": "Nine years in Vue/Nuxt and React/Next. I've shipped EU regulatory compliance software and high-traffic travel checkout, led a frontend team, and still ship code.",
-    "photo": {
-      "src": "/profile.jpg",
-      "alt": "Iqbal Hamdani"
-    },
     "proof": [
       {
         "value": "60s → 20s",
-        "label": "Checkout load time after moving Laravel Blade to Nuxt SSR at Mister Aladin"
+        "label": "Checkout load time · Nuxt SSR migration · Mister Aladin"
       },
       {
         "value": "10% → 70%",
-        "label": "Design system adoption across product teams at Mister Aladin"
+        "label": "Design system adoption · Mister Aladin"
       },
       {
         "value": "EUDR",
-        "label": "EU compliance workflows and EU Information System integration at Koltiva"
+        "label": "EU compliance workflows + EUIS integration · Koltiva"
       }
     ],
     "primaryCta": {

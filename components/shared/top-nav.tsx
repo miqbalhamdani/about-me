@@ -22,7 +22,7 @@ export function TopNav() {
   return (
     <header className="top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
       <nav className="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-max-width mx-auto">
-        <Link href="/" className="whitespace-nowrap font-headline-lg-mobile text-[22px] font-semibold tracking-tight text-primary">
+        <Link href="/" className="whitespace-nowrap font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">
           {homepageContent.brand}
         </Link>
 

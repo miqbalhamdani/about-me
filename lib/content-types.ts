@@ -26,7 +26,6 @@ export type HeroContent = {
   eyebrow: string;
   title: string;
   subtitle: string;
-  photo: { src: string; alt: string };
   proof: Stat[];
   primaryCta: LinkItem;
   secondaryCta: LinkItem;

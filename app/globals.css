@@ -48,8 +48,6 @@
   --color-on-surface-variant: #4c4546;
   --color-on-primary-fixed: #1b1b1b;
   --color-outline: #7e7576;
-  --color-accent: #c2410c;
-  --color-on-accent: #ffffff;
 
   --radius: 0.25rem;
   --radius-lg: 0.5rem;
@@ -126,7 +124,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
