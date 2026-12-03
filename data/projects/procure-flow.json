@@ -2,6 +2,7 @@
   "slug": "procure-flow",
   "title": "ProcureFlow",
   "subtitle": "Enterprise procurement and shipment management platform inspired by real-world supply chain operations.",
+  "highlight": "Multi-tenant workspaces, role-based access, and approval workflows",
   "coverImage": "/projects/procure-flow/dashboard.png",
   "coverAlt": "ProcureFlow Dashboard",
   "heroImage": "/projects/procure-flow/dashboard.png",

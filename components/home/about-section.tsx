@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/shared/section-heading";
 import type { HomeAbout } from "@/lib/content-types";
 
 type AboutSectionProps = {
@@ -6,20 +7,22 @@ type AboutSectionProps = {
 
 export function AboutSection({ about }: AboutSectionProps) {
   return (
-    <section className="px-margin-mobile md:px-margin-desktop py-section-gap max-w-max-width mx-auto" id="about">
-      <h2 className="font-headline-lg text-headline-lg mb-12 uppercase tracking-tighter">{about.heading}</h2>
-      <div className="mb-16">
-        <p className="font-display-xl text-[40px] md:text-[56px] leading-tight tracking-tight max-w-4xl">
-          {about.description}
-        </p>
-      </div>
-      <div className="flex flex-col md:flex-row justify-between gap-12 border-t border-outline-variant pt-12">
-        {about.highlights.map((item) => (
-          <div key={item.label} className="flex flex-col gap-2">
-            <span className="font-headline-lg text-[32px] font-bold leading-none">{item.value}</span>
-            <span className="font-label-sm text-secondary uppercase tracking-widest">{item.label}</span>
-          </div>
-        ))}
+    <section className="px-margin-mobile md:px-margin-desktop py-12 md:py-16 max-w-max-width mx-auto" id="about">
+      <SectionHeading eyebrow={about.eyebrow} title={about.title} />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="lg:col-span-7 space-y-6 font-body-lg text-body-lg text-on-surface-variant">
+          {about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <dl className="lg:col-span-5 space-y-6 border-t border-outline-variant pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          {about.stack.map((row) => (
+            <div key={row.label}>
+              <dt className="font-label-bold text-label-bold uppercase tracking-widest text-secondary">{row.label}</dt>
+              <dd className="mt-1 font-body-md text-body-md text-primary">{row.items}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -43,5 +43,6 @@ export async function getProjectSummariesInOrder(order: string[]): Promise<Proje
       tags: project.stack.slice(0, 3),
       title: project.title,
       description: project.subtitle,
+      highlight: project.highlight,
     }));
 }

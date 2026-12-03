@@ -2,6 +2,7 @@
   "slug": "sleep-project-indonesia",
   "title": "Sleep Project Indonesia",
   "subtitle": "An ecommerce website for high-quality bedding, pajamas, and robes made from Japanese cotton, premium cotton, and Tencel.",
+  "highlight": "Live production store: Laravel storefront, Vue checkout, Midtrans and Biteship",
   "coverImage": "/projects/sleep-project-indonesia/hero.png",
   "coverAlt": "Sleep Project Indonesia ecommerce storefront",
   "heroImage": "/projects/sleep-project-indonesia/hero.png",

@@ -8,35 +8,14 @@ export type LinkItem = {
   label: string;
 };
 
-export type AboutHighlight = {
+export type Stat = {
   value: string;
   label: string;
 };
 
-export type HomeAbout = {
-  heading: string;
-  description: string;
-  highlights: AboutHighlight[];
-};
-
-export type TechStackRow = {
-  category: string;
-  items: string[];
-};
-
-export type Experience = {
-  company: string;
-  role: string;
-  period: string;
-  description: string;
-};
-
-export type FooterContent = {
-  links: LinkItem[];
-};
-
-export type NavCta = {
-  href: string;
+export type LabelValue = {
+  label: string;
+  value: string;
 };
 
 export type HrefOnly = {
@@ -44,19 +23,50 @@ export type HrefOnly = {
 };
 
 export type HeroContent = {
-  h1: string[];
-  h2: string[];
-  proof: AboutHighlight[];
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  photo: { src: string; alt: string };
+  proof: Stat[];
+  primaryCta: LinkItem;
+  secondaryCta: LinkItem;
+  availability: string;
   contact: HrefOnly;
+};
+
+export type HomeAbout = {
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  stack: { label: string; items: string }[];
+};
+
+export type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  bullets: string[];
+};
+
+export type HireContent = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  details: LabelValue[];
+  links: LinkItem[];
+};
+
+export type FooterContent = {
+  links: LinkItem[];
 };
 
 export type HomepageContent = {
   brand: string;
-  navCta: NavCta;
+  navCta: HrefOnly;
   hero: HeroContent;
   about: HomeAbout;
-  techStackRows: TechStackRow[];
   experiences: Experience[];
+  hire: HireContent;
   portfolioOrder: string[];
   footer: FooterContent;
 };
@@ -86,6 +96,7 @@ export type Project = {
   slug: string;
   title: string;
   subtitle: string;
+  highlight?: string;
   coverImage: string;
   coverAlt: string;
   heroImage: string;
@@ -109,6 +120,7 @@ export type ProjectSummary = {
   tags: string[];
   title: string;
   description: string;
+  highlight?: string;
 };
 
 export type BlogPostMeta = {

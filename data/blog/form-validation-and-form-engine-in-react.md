@@ -9,7 +9,7 @@ category: Engineering
 tags: [react, nextjs, form-validation, react-hook-form, valibot]
 coverImage: /blog/form-validation-and-form-engine-in-react/cover.png
 coverAlt: Understanding form validation and form engines in React with a modern form stack.
-featured: false
+featured: true
 ---
 
 When building forms in modern web apps (like React + Next.js), there are **two important concepts** that often get confused:

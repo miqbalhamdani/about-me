@@ -1,0 +1,49 @@
+import type { HireContent } from "@/lib/content-types";
+
+type HireSectionProps = {
+  hire: HireContent;
+};
+
+const PRIMARY_LINK_CLASS =
+  "bg-accent text-on-accent px-6 py-4 font-label-bold text-label-bold uppercase tracking-widest hover:opacity-90 transition-opacity duration-200";
+const SECONDARY_LINK_CLASS =
+  "border border-primary text-primary px-6 py-4 font-label-bold text-label-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200";
+
+function opensInNewTab(href: string): boolean {
+  return href.startsWith("http") || href.endsWith(".pdf");
+}
+
+export function HireSection({ hire }: HireSectionProps) {
+  return (
+    <section className="px-margin-mobile md:px-margin-desktop py-12 md:py-16 max-w-max-width mx-auto" id="hire">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border border-primary p-8 md:p-14">
+        <div className="lg:col-span-7">
+          <p className="mb-3 font-label-bold text-label-bold uppercase tracking-widest text-accent">{hire.eyebrow}</p>
+          <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">{hire.title}</h2>
+          <p className="mt-4 max-w-2xl font-body-lg text-body-lg text-on-surface-variant">{hire.description}</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            {hire.links.map((link, index) => (
+              <a
+                key={link.label}
+                className={index === 0 ? PRIMARY_LINK_CLASS : SECONDARY_LINK_CLASS}
+                href={link.href}
+                rel={opensInNewTab(link.href) ? "noopener noreferrer" : undefined}
+                target={opensInNewTab(link.href) ? "_blank" : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <dl className="lg:col-span-5 space-y-6 border-t border-outline-variant pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          {hire.details.map((item) => (
+            <div key={item.label}>
+              <dt className="font-label-bold text-label-bold uppercase tracking-widest text-secondary">{item.label}</dt>
+              <dd className="mt-1 font-body-md text-body-md text-primary">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

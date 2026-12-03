@@ -7,11 +7,11 @@ import { homepageContent } from "@/lib/site-content";
 import type { NavItem } from "@/lib/content-types";
 
 const navItems: NavItem[] = [
-  { href: "/#about", label: "About" },
-  { href: "/#portfolio", label: "Portfolio" },
+  { href: "/#portfolio", label: "Work" },
   { href: "/#experience", label: "Experience" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#stack", label: "Tech Stack" },
+  { href: "/blog", label: "Writing" },
+  { href: "/#about", label: "About" },
+  { href: "/#hire", label: "Hire" },
 ];
 
 const NAV_CTA_LABEL = "Download CV";
@@ -22,7 +22,7 @@ export function TopNav() {
   return (
     <header className="top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
       <nav className="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-max-width mx-auto">
-        <Link href="/" className="whitespace-nowrap font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">
+        <Link href="/" className="whitespace-nowrap font-headline-lg-mobile text-[22px] font-semibold tracking-tight text-primary">
           {homepageContent.brand}
         </Link>
 

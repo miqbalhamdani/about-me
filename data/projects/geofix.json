@@ -2,6 +2,7 @@
   "slug": "geofix",
   "title": "GeoFix",
   "subtitle": "A geospatial utility for fixing polygon geometry and checking shared interior overlap.",
+  "highlight": "Runs fully in the browser: WKT, GeoJSON, and KML in and out",
   "coverImage": "/projects/geofix/polygon-fixer.png",
   "coverAlt": "GeoFix Polygon Fixer",
   "heroImage": "/projects/geofix/polygon-fixer.png",

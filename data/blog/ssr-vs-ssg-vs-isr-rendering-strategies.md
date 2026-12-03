@@ -9,7 +9,7 @@ category: Engineering
 tags: [nextjs, nuxt, sveltekit, astro, rendering, performance]
 coverImage: /blog/ssr-vs-ssg-vs-isr-rendering-strategies/cover.png
 coverAlt: A visual comparison of server-side rendering, static site generation, and incremental static regeneration.
-featured: false
+featured: true
 ---
 
 When building a modern web application with frameworks such as Next.js, Nuxt, SvelteKit, Gatsby, or Astro, one decision affects both user experience and infrastructure cost: **when should a page be rendered?**

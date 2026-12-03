@@ -1,107 +1,146 @@
 {
-  "brand": "IQBAL HAMDANI",
+  "brand": "Iqbal Hamdani",
   "navCta": {
     "href": "/resume-iqbal-hamdani.pdf"
   },
   "hero": {
-    "h1": [
-      "IQBAL",
-      "HAMDANI"
-    ],
-    "h2": [
-      "SENIOR",
-      "FRONTEND",
-      "ENGINEER."
-    ],
+    "eyebrow": "Iqbal Hamdani · Senior Frontend Engineer · Jakarta (GMT+7)",
+    "title": "Senior frontend engineer for SaaS and enterprise products.",
+    "subtitle": "Nine years in Vue/Nuxt and React/Next. I've shipped EU regulatory compliance software and high-traffic travel checkout, led a frontend team, and still ship code.",
+    "photo": {
+      "src": "/profile.jpg",
+      "alt": "Iqbal Hamdani"
+    },
     "proof": [
       {
-        "value": "67% faster checkout",
-        "label": "Nuxt SSR migration · Mister Aladin"
+        "value": "60s → 20s",
+        "label": "Checkout load time after moving Laravel Blade to Nuxt SSR at Mister Aladin"
       },
       {
-        "value": "EUDR compliance",
-        "label": "EU Information System integration · Koltiva"
+        "value": "10% → 70%",
+        "label": "Design system adoption across product teams at Mister Aladin"
       },
       {
-        "value": "Lead & hands-on",
-        "label": "Manages the team, still ships code"
+        "value": "EUDR",
+        "label": "EU compliance workflows and EU Information System integration at Koltiva"
       }
     ],
+    "primaryCta": {
+      "href": "#portfolio",
+      "label": "See selected work"
+    },
+    "secondaryCta": {
+      "href": "#hire",
+      "label": "Hire me"
+    },
+    "availability": "Open to senior frontend and lead roles, remote",
     "contact": {
       "href": "https://wa.me/6282145551404?text=Hi%20Iqbal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
     }
   },
   "about": {
-    "heading": "About",
-    "description": "Senior Frontend Engineer with 9+ years of experience building scalable SaaS and enterprise products using Vue, Nuxt, React, and TypeScript. Passionate about frontend architecture, performance, and great user experiences.",
-    "highlights": [
+    "eyebrow": "About",
+    "title": "Nine years on the frontend of products people depend on.",
+    "paragraphs": [
+      "I'm Iqbal, based in Jakarta. I've built hotel, flight, and train booking at Mister Aladin and EUDR compliance tooling at Koltiva, where I'm currently Engineering Manager with a hands-on frontend role.",
+      "I care about the unglamorous things that make products hold up: clear frontend architecture, design systems that teams actually adopt, and pages that stay fast on bad connections."
+    ],
+    "stack": [
       {
-        "value": "9+ Years",
-        "label": "Frontend Experience"
+        "label": "Frontend",
+        "items": "Vue 3, Nuxt 3, React, Next.js, TypeScript, Tailwind CSS"
       },
       {
-        "value": "Vue • Nuxt • React",
-        "label": "Core Expertise"
+        "label": "Backend & APIs",
+        "items": "Node.js, Express, Laravel, GraphQL, REST, Supabase"
       },
       {
-        "value": "Open to Work",
-        "label": "Availability"
+        "label": "Tooling & infra",
+        "items": "Vite, Webpack, Vitest, Jest, Git, Cloudflare, Vercel, Nginx, MinIO/S3"
       }
     ]
   },
-  "techStackRows": [
-    {
-      "category": "Frontend",
-      "items": [
-        "Vue 3",
-        "Nuxt 3",
-        "React",
-        "Next.js",
-        "HTML5 & CSS3",
-        "TypeScript",
-        "Tailwind CSS"
-      ]
-    },
-    {
-      "category": "Backend",
-      "items": [
-        "Express.js",
-        "Laravel",
-        "GraphQL"
-      ]
-    },
-    {
-      "category": "Tools & Cloud",
-      "items": [
-        "Git",
-        "Vite",
-        "Webpack",
-        "Jest"
-      ]
-    }
-  ],
   "experiences": [
     {
       "company": "Koltiva",
-      "role": "Engineering Manager (Hands-on Frontend)",
-      "period": "2023 - Present",
-      "description": "Leading frontend initiatives while managing engineering teams. Built EUDR compliance workflows, integrated with EU Information System (EUIS), implemented shared authentication across internal applications, and collaborated directly with European stakeholders on product direction and technical execution."
+      "role": "Engineering Manager, hands-on frontend",
+      "period": "Oct 2023 – Present",
+      "bullets": [
+        "Designed and built EUDR compliance workflows, turning regulatory requirements into UI and validation logic.",
+        "Built the integration with the EU Information System (EUIS) for compliance submissions: GeoJSON, farmer, and operator data.",
+        "Implemented shared authentication across multiple internal applications.",
+        "Co-created the company-wide design system and the LMS frontend architecture, working directly with product, UX, and business leads."
+      ]
     },
     {
       "company": "Mister Aladin",
-      "role": "Frontend Engineer -> Frontend Lead",
-      "period": "2018 - 2023",
-      "description": "Led frontend architecture and technical direction across hotel, flight, train, and activity booking products. Migrated legacy Laravel applications to Nuxt SSR, improved checkout performance by 67%, and delivered bundled travel booking experiences."
+      "role": "Frontend Engineer → Frontend Lead",
+      "period": "Jul 2018 – Sep 2023",
+      "bullets": [
+        "Migrated hotel and core pages from Laravel Blade to Nuxt SSR; cart and checkout load time went from about 60s to 20s.",
+        "Raised design system adoption from 10% to 70% across teams and drove TypeScript adoption as Frontend Lead.",
+        "Moved product search from GraphQL to Algolia InstantSearch and built one search bar shared by hotel, flight, train, and activity booking.",
+        "Delivered the end-to-end Flight + Hotel bundle booking flow in two months."
+      ]
+    },
+    {
+      "company": "Binar Academy",
+      "role": "Fullstack facilitator, part-time",
+      "period": "Jan – Aug 2022",
+      "bullets": [
+        "Facilitated a fullstack web development bootcamp class alongside my role at Mister Aladin."
+      ]
     },
     {
       "company": "Mimopay",
-      "role": "Frontend Engineer",
-      "period": "2017 - 2018",
-      "description": "Built and scaled travel booking platforms, contributed to design system adoption, search optimization, and frontend modernization initiatives across multiple business verticals."
+      "role": "Web Developer",
+      "period": "2017 – 2018",
+      "bullets": [
+        "Built e-commerce and game portal platforms with Laravel and Lumen."
+      ]
     }
   ],
+  "hire": {
+    "eyebrow": "Availability",
+    "title": "Open to work.",
+    "description": "Looking for a senior frontend or frontend lead role on a product team. Remote, with working hours that overlap Europe from Jakarta (GMT+7).",
+    "details": [
+      {
+        "label": "Role",
+        "value": "Senior Frontend Engineer · Frontend Lead"
+      },
+      {
+        "label": "Location",
+        "value": "Remote · Jakarta, GMT+7"
+      },
+      {
+        "label": "Stack",
+        "value": "Vue/Nuxt · React/Next · TypeScript"
+      }
+    ],
+    "links": [
+      {
+        "href": "/resume-iqbal-hamdani.pdf",
+        "label": "Download CV"
+      },
+      {
+        "href": "mailto:iqbalhamdani27@gmail.com",
+        "label": "Email"
+      },
+      {
+        "href": "https://wa.me/6282145551404?text=Hi%20Iqbal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect.",
+        "label": "WhatsApp"
+      },
+      {
+        "href": "https://linkedin.com/in/iqbalhamdani",
+        "label": "LinkedIn"
+      }
+    ]
+  },
   "portfolioOrder": [
-    "procure-flow", "geofix", "sleep-project-indonesia"
+    "procure-flow",
+    "geofix",
+    "sleep-project-indonesia"
   ],
   "footer": {
     "links": [
