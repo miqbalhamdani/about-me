@@ -4,21 +4,21 @@
     "href": "/resume-iqbal-hamdani.pdf"
   },
   "hero": {
-    "eyebrow": "Iqbal Hamdani · Senior Frontend Engineer · Jakarta (GMT+7)",
-    "title": "Senior frontend engineer for SaaS and enterprise products.",
-    "subtitle": "Nine years in Vue/Nuxt and React/Next. I've shipped EU regulatory compliance software and high-traffic travel checkout, led a frontend team, and still ship code.",
+    "eyebrow": "Iqbal Hamdani · Senior Frontend Engineer · Jakarta (UTC+7)",
+    "title": "Senior frontend engineer, full-stack capable.",
+    "subtitle": "9+ years building travel booking platforms and enterprise SaaS with Vue, Nuxt, React and TypeScript. I led the frontend team across 4 booking products at an online travel agency, then built on-demand EUDR plot verification and screening end to end at Koltiva.",
     "proof": [
       {
         "value": "60s → 20s",
-        "label": "Checkout load time · Nuxt SSR migration · Mister Aladin"
+        "label": "Cart and checkout load time, about 67% faster · Mister Aladin"
       },
       {
         "value": "10% → 70%",
-        "label": "Design system adoption · Mister Aladin"
+        "label": "Design-system use on hotel pages (estimate) · Mister Aladin"
       },
       {
-        "value": "EUDR",
-        "label": "EU compliance workflows + EUIS integration · Koltiva"
+        "value": "~2,000 / min",
+        "label": "EUDR plots screened on Google Earth Engine (estimate) · Koltiva"
       }
     ],
     "primaryCta": {
@@ -29,89 +29,111 @@
       "href": "#hire",
       "label": "Hire me"
     },
-    "availability": "Open to senior frontend and lead roles, remote",
+    "availability": "Open to senior frontend and full-stack roles, remote",
     "contact": {
       "href": "https://wa.me/6282145551404?text=Hi%20Iqbal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
     }
   },
   "about": {
     "eyebrow": "About",
-    "title": "Nine years on the frontend of products people depend on.",
+    "title": "9 years, from travel booking flows to EU deforestation compliance.",
     "paragraphs": [
-      "I'm Iqbal, based in Jakarta. I've built hotel, flight, and train booking at Mister Aladin and EUDR compliance tooling at Koltiva, where I'm currently Engineering Manager with a hands-on frontend role.",
-      "I care about the unglamorous things that make products hold up: clear frontend architecture, design systems that teams actually adopt, and pages that stay fast on bad connections."
+      "I'm Iqbal, based in Jakarta. I spent 5 years at Mister Aladin, an online travel agency, building its hotel, flight, train and activities booking products, and led its frontend team of up to 7 engineers from 2022.",
+      "Since late 2023 I've led engineering hands-on at Koltiva on KoltiTrace, an EUDR traceability platform. I built about half of the LMS frontend modules, then on-demand plot verification and screening end to end: Laravel API, FastAPI geospatial service, Nuxt frontend.",
+      "Frontend is my home base. I build the backend too when the product needs it, mostly in Laravel and Node.js."
     ],
     "stack": [
       {
         "label": "Frontend",
-        "items": "Vue 3, Nuxt 3, React, Next.js, TypeScript, Tailwind CSS"
+        "items": "Vue 2 and 3, Nuxt 2 and 3, React, TypeScript, Tailwind CSS, Web Components"
       },
       {
-        "label": "Backend & APIs",
-        "items": "Node.js, Express, Laravel, GraphQL, REST, Supabase"
+        "label": "Backend & data",
+        "items": "Laravel, Node.js, Express.js, REST, GraphQL, PostgreSQL, MySQL"
       },
       {
-        "label": "Tooling & infra",
-        "items": "Vite, Webpack, Vitest, Jest, Git, Cloudflare, Vercel, Nginx, MinIO/S3"
+        "label": "Testing & CI/CD",
+        "items": "Vitest, Jest, GitLab CI, Docker, Sentry"
+      },
+      {
+        "label": "Working knowledge",
+        "items": "Python (FastAPI), Redis, AWS SQS, GitHub Actions (production use, AI-assisted)"
       }
     ]
   },
   "experiences": [
     {
       "company": "Koltiva",
-      "role": "Engineering Manager, hands-on frontend",
+      "role": "Engineering Manager (Hands-on Frontend)",
       "period": "Oct 2023 – Present",
       "bullets": [
-        "Designed and built EUDR compliance workflows, turning regulatory requirements into UI and validation logic.",
-        "Built the integration with the EU Information System (EUIS) for compliance submissions: GeoJSON, farmer, and operator data.",
-        "Implemented shared authentication across multiple internal applications.",
-        "Co-created the company-wide design system and the LMS frontend architecture, working directly with product, UX, and business leads."
+        "Built on-demand EUDR plot verification and screening alone, end to end (Laravel core API, FastAPI geospatial service, Nuxt frontend). Clients see results right after uploading their plots instead of waiting hours for the scheduled pipeline, at about 2,000 plots a minute on Google Earth Engine (estimate).",
+        "Rebuilt the EUDR shipment origin report alone on a new stack (Nuxt, Laravel core API). Saving a report takes under a minute instead of 3 to 5.",
+        "Took over the EUIS integration (GeoJSON, farmer and operator data) after its initial build, led it through a year of changes on the EU side, and led the upgrade from API v1 to v3.",
+        "Led a team of 2 building Koltiva's Learning Management System (Nuxt 3, TypeScript) and built about 50% of its frontend modules myself.",
+        "Built Koltiva's first design system from scratch as a Nuxt Layer, with components built by the UI/UX team under my review.",
+        "Led the engineering team delivering EUDR compliance modules for 2 major European cocoa clients, after overseeing 4 squads of about 25 engineers (Q4 2023 to Q4 2024)."
       ]
     },
     {
       "company": "Mister Aladin",
-      "role": "Frontend Engineer → Frontend Lead",
-      "period": "Jul 2018 – Sep 2023",
+      "role": "Frontend Engineer Lead",
+      "period": "Jan 2022 – Sep 2023",
       "bullets": [
-        "Migrated hotel and core pages from Laravel Blade to Nuxt SSR; cart and checkout load time went from about 60s to 20s.",
-        "Raised design system adoption from 10% to 70% across teams and drove TypeScript adoption as Frontend Lead.",
-        "Moved product search from GraphQL to Algolia InstantSearch and built one search bar shared by hotel, flight, train, and activity booking.",
-        "Delivered the end-to-end Flight + Hotel bundle booking flow in two months."
+        "Led a frontend team of up to 7 engineers across the Hotel, Flight, Train and Activities booking products, through 3 CTOs in about a year and a layoff, with no major delivery misses.",
+        "Raised design-system use on the hotel product's pages from about 10% to 70% (estimate) during regular feature delivery. I built most of its 25 to 30 shared Vue components myself.",
+        "Led the team building a new Nuxt 3 / Vue 3 app, its first fully TypeScript codebase, and reviewed its architecture.",
+        "Led a 2-person build of one checkout page as a Vue web component, reused in 3 legacy Laravel products to connect them to the in-house payment service."
+      ]
+    },
+    {
+      "company": "Mister Aladin",
+      "role": "Frontend Engineer → Senior Frontend Engineer",
+      "period": "Jul 2018 – Dec 2021",
+      "bullets": [
+        "Cut cart and checkout load time on the e-commerce product from about 60s to about 20s (~67%): fewer GraphQL requests, rarely changing data cached through Vuex, and requests deferred until needed.",
+        "Moved e-commerce product search from GraphQL to Algolia InstantSearch and built the new search page alone. Results come back in under 2 seconds instead of 1 to 2 minutes.",
+        "Migrated hotel and core pages from Laravel Blade to Nuxt.js (SSR) while preserving SEO visibility, with a BFF-style data layer inside Nuxt on the hotel detail page.",
+        "Built one reusable search bar for all 4 booking products. After the first version, each new product's search took under a day."
       ]
     },
     {
       "company": "Binar Academy",
-      "role": "Fullstack facilitator, part-time",
+      "role": "Facilitator, Fullstack Web (part-time)",
       "period": "Jan – Aug 2022",
       "bullets": [
-        "Facilitated a fullstack web development bootcamp class alongside my role at Mister Aladin."
+        "Taught Fullstack Web Programming (HTML, CSS, JavaScript, Express.js, EJS, React) and mentored students through hands-on projects."
       ]
     },
     {
       "company": "Mimopay",
       "role": "Web Developer",
-      "period": "2017 – 2018",
+      "period": "Apr 2017 – Jul 2018",
       "bullets": [
-        "Built e-commerce and game portal platforms with Laravel and Lumen."
+        "Built a Lumen API for mobile apps from OpenCart data, an e-commerce dashboard in Laravel, and a game web portal."
       ]
     }
   ],
   "hire": {
     "eyebrow": "Availability",
     "title": "Open to work.",
-    "description": "Looking for a senior frontend or frontend lead role on a product team. Remote, with working hours that overlap Europe from Jakarta (GMT+7).",
+    "description": "Looking for a senior frontend or full-stack role on a product team. Fully remote preferred, from Jakarta (UTC+7): my hours overlap EU mornings and all of APAC. On-site or hybrid in Indonesia works too.",
     "details": [
       {
         "label": "Role",
-        "value": "Senior Frontend Engineer · Frontend Lead"
+        "value": "Senior Frontend Engineer · Senior Full-Stack Engineer"
       },
       {
         "label": "Location",
-        "value": "Remote · Jakarta, GMT+7"
+        "value": "Remote · Jakarta, UTC+7"
+      },
+      {
+        "label": "Engagement",
+        "value": "Full-time or contract"
       },
       {
         "label": "Stack",
-        "value": "Vue/Nuxt · React/Next · TypeScript"
+        "value": "Vue/Nuxt · React · TypeScript · Laravel"
       }
     ],
     "links": [

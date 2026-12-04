@@ -11,7 +11,7 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
       <SectionHeading title="Experience" />
       <ol className="border-t border-outline-variant divide-y divide-outline-variant">
         {experiences.map((experience) => (
-          <li key={experience.company} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-12">
+          <li key={`${experience.company}-${experience.period}`}className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-12">
             <div className="md:col-span-4">
               <h3 className="font-headline-lg text-[24px] font-bold text-primary">{experience.company}</h3>
               <p className="mt-1 font-body-md text-body-md text-secondary">{experience.role}</p>

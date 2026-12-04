@@ -10,7 +10,7 @@ export const siteConfig = {
   name: "Iqbal Hamdani",
   title: "Iqbal Hamdani | Senior Frontend Engineer",
   description:
-    "Senior frontend engineer for SaaS and enterprise products. Nine years in Vue/Nuxt and React/Next; shipped EU compliance software and high-traffic travel checkout.",
+    "Senior frontend engineer, full-stack capable. 9+ years building travel booking platforms and enterprise SaaS with Vue, Nuxt, React and TypeScript.",
   locale: "en_US",
   keywords: [
     "Iqbal Hamdani",
@@ -19,7 +19,7 @@ export const siteConfig = {
     "Vue developer",
     "Nuxt developer",
     "React developer",
-    "Next.js developer",
+    "Full-stack developer",
     "TypeScript developer",
   ],
   email: "iqbalhamdani27@gmail.com",
