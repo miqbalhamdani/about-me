@@ -42,7 +42,7 @@ export default async function Home() {
       <main>
         <HeroSection />
         <PortfolioSection projects={portfolioProjects} />
-        <ExperienceSection experiences={homepageContent.experiences} />
+        <ExperienceSection experiences={homepageContent.experiences} range={homepageContent.experienceRange} />
         <WritingSection posts={writingPosts} />
         <HireSection hire={homepageContent.hire} />
       </main>

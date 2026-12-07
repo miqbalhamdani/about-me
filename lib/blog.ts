@@ -432,7 +432,7 @@ async function getLocalImageDimensions(src: string): Promise<ImageDimensions | n
   }
 }
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+export function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const patterns: Array<{ type: "code" | "link" | "strong" | "em"; regex: RegExp }> = [
     { type: "code", regex: /`([^`]+)`/ },
     { type: "link", regex: /\[([^\]]+)]\(([^)\s]+)\)/ },

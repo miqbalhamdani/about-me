@@ -33,13 +33,28 @@ export type HeroContent = {
   contact: HrefOnly;
 };
 
-export type Experience = {
+export type ExperienceRole = {
+  title: string;
+  period: string;
+  summary?: string;
+  /** May carry **bold** markers for the figures worth noticing. */
+  bullets: string[];
+};
+
+/** A job held on the side while at the company it is listed under. */
+export type SideRole = {
   company: string;
   role: string;
   period: string;
+  description: string;
+};
+
+export type Experience = {
+  company: string;
+  period: string;
   about?: string;
-  summary?: string;
-  bullets: string[];
+  roles: ExperienceRole[];
+  alongside?: SideRole[];
 };
 
 export type HireContent = {
@@ -60,6 +75,7 @@ export type HomepageContent = {
   brand: string;
   navCta: HrefOnly;
   hero: HeroContent;
+  experienceRange: string;
   experiences: Experience[];
   hire: HireContent;
   portfolioOrder: string[];
