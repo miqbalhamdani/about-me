@@ -53,6 +53,7 @@ export type Experience = {
   company: string;
   period: string;
   about?: string;
+  tags?: string[];
   roles: ExperienceRole[];
   alongside?: SideRole[];
 };
@@ -75,7 +76,6 @@ export type HomepageContent = {
   brand: string;
   navCta: HrefOnly;
   hero: HeroContent;
-  experienceRange: string;
   experiences: Experience[];
   hire: HireContent;
   portfolioOrder: string[];
