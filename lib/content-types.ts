@@ -33,13 +33,20 @@ export type HeroContent = {
   contact: HrefOnly;
 };
 
+export type ExperienceBullet = {
+  title?: string;
+  text: string;
+};
+
 export type Experience = {
   company: string;
   role: string;
   period: string;
   about?: string;
   summary?: string;
-  bullets: string[];
+  // Roles with highlights are shown with a banner; the rest are listed compactly under "Earlier".
+  highlights?: Stat[];
+  bullets: ExperienceBullet[];
 };
 
 export type HireContent = {
