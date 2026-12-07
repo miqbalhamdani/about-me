@@ -1,4 +1,4 @@
-import type { HireContent } from "@/lib/content-types";
+import type { HireContent, LabelValue } from "@/lib/content-types";
 
 type HireSectionProps = {
   hire: HireContent;
@@ -13,6 +13,19 @@ function opensInNewTab(href: string): boolean {
   return href.startsWith("http") || href.endsWith(".pdf");
 }
 
+function DetailList({ items, className }: { items: LabelValue[]; className: string }) {
+  return (
+    <dl className={className}>
+      {items.map((item) => (
+        <div key={item.label}>
+          <dt className="font-label-bold text-label-bold uppercase tracking-widest text-secondary">{item.label}</dt>
+          <dd className="mt-1 font-body-md text-body-md text-primary">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function HireSection({ hire }: HireSectionProps) {
   return (
     <section className="px-margin-mobile md:px-margin-desktop py-section-gap max-w-max-width mx-auto" id="hire">
@@ -20,7 +33,12 @@ export function HireSection({ hire }: HireSectionProps) {
         <div className="lg:col-span-8">
           <p className="mb-3 font-label-bold text-label-bold uppercase tracking-widest text-secondary">{hire.eyebrow}</p>
           <h2 className="font-headline-lg text-headline-lg uppercase tracking-tighter text-primary">{hire.title}</h2>
-          <p className="mt-4 max-w-2xl font-body-lg text-body-lg text-on-surface-variant">{hire.description}</p>
+          <p className="mt-4 max-w-2xl font-headline-lg-mobile text-headline-lg-mobile leading-tight text-primary">{hire.lead}</p>
+          <div className="mt-6 max-w-2xl space-y-4 font-body-lg text-body-lg text-on-surface-variant">
+            {hire.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <div className="mt-8 flex flex-wrap gap-4">
             {hire.links.map((link, index) => (
               <a
@@ -35,14 +53,10 @@ export function HireSection({ hire }: HireSectionProps) {
             ))}
           </div>
         </div>
-        <dl className="lg:col-span-4 space-y-6 border-t border-outline-variant pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-          {hire.details.map((item) => (
-            <div key={item.label}>
-              <dt className="font-label-bold text-label-bold uppercase tracking-widest text-secondary">{item.label}</dt>
-              <dd className="mt-1 font-body-md text-body-md text-primary">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="lg:col-span-4 border-t border-outline-variant pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <DetailList className="space-y-6" items={hire.details} />
+          <DetailList className="mt-6 space-y-6 border-t border-outline-variant pt-6" items={hire.stack} />
+        </div>
       </div>
     </section>
   );

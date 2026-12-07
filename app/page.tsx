@@ -1,4 +1,3 @@
-import { AboutSection } from "@/components/home/about-section";
 import { ExperienceSection } from "@/components/home/experience-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { HireSection } from "@/components/home/hire-section";
@@ -45,7 +44,6 @@ export default async function Home() {
         <PortfolioSection projects={portfolioProjects} />
         <ExperienceSection experiences={homepageContent.experiences} />
         <WritingSection posts={writingPosts} />
-        <AboutSection about={homepageContent.about} />
         <HireSection hire={homepageContent.hire} />
       </main>
     </>

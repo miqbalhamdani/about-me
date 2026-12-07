@@ -10,7 +10,6 @@ const navItems: NavItem[] = [
   { href: "/#portfolio", label: "Work" },
   { href: "/#experience", label: "Experience" },
   { href: "/blog", label: "Writing" },
-  { href: "/#about", label: "About" },
   { href: "/#hire", label: "Hire" },
 ];
 

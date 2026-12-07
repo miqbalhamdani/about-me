@@ -33,13 +33,6 @@ export type HeroContent = {
   contact: HrefOnly;
 };
 
-export type HomeAbout = {
-  eyebrow: string;
-  title: string;
-  paragraphs: string[];
-  stack: { label: string; items: string }[];
-};
-
 export type Experience = {
   company: string;
   role: string;
@@ -52,8 +45,10 @@ export type Experience = {
 export type HireContent = {
   eyebrow: string;
   title: string;
-  description: string;
+  lead: string;
+  paragraphs: string[];
   details: LabelValue[];
+  stack: LabelValue[];
   links: LinkItem[];
 };
 
@@ -65,7 +60,6 @@ export type HomepageContent = {
   brand: string;
   navCta: HrefOnly;
   hero: HeroContent;
-  about: HomeAbout;
   experiences: Experience[];
   hire: HireContent;
   portfolioOrder: string[];

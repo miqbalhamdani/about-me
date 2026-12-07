@@ -34,34 +34,6 @@
       "href": "https://wa.me/6282145551404?text=Hi%20Iqbal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
     }
   },
-  "about": {
-    "eyebrow": "About",
-    "title": "9 years, from travel booking flows to EU deforestation compliance.",
-    "paragraphs": [
-      "I'm Iqbal, based in Jakarta. I spent 5 years at Mister Aladin, an online travel agency, building its hotel, flight, train and activities booking products, and led its frontend team of up to 7 engineers from 2022.",
-      "Since late 2023 I've led engineering hands-on at Koltiva on KoltiTrace, an EUDR traceability platform. I built about half of the LMS frontend modules, then on-demand plot verification and screening end to end: Laravel API, FastAPI geospatial service, Nuxt frontend.",
-      "Frontend is my home base. I build the backend too when the product needs it, mostly in Laravel and Node.js.",
-      "I use Claude Code daily. Belli.id, my own store and catalog SaaS, is live and was built this way: I own the architecture, the implementation is AI-assisted."
-    ],
-    "stack": [
-      {
-        "label": "Frontend",
-        "items": "Vue 2 and 3, Nuxt 2 and 3, React, TypeScript, Tailwind CSS, Web Components"
-      },
-      {
-        "label": "Backend & data",
-        "items": "Laravel, Node.js, Express.js, REST, GraphQL, PostgreSQL, MySQL"
-      },
-      {
-        "label": "Testing & CI/CD",
-        "items": "Vitest, Jest, GitLab CI, Docker, Sentry"
-      },
-      {
-        "label": "Working knowledge",
-        "items": "Python (FastAPI), Redis, AWS SQS, GitHub Actions (production use, AI-assisted)"
-      }
-    ]
-  },
   "experiences": [
     {
       "company": "Koltiva",
@@ -119,9 +91,14 @@
     }
   ],
   "hire": {
-    "eyebrow": "Availability",
+    "eyebrow": "About",
     "title": "Open to work.",
-    "description": "After leading teams since 2022 while still building, I'm looking for a senior frontend or full-stack role where building is the main job. Fully remote preferred, from Jakarta (UTC+7): my hours overlap EU mornings and all of APAC. On-site or hybrid in Indonesia works too.",
+    "lead": "9 years, from travel booking flows to EU deforestation compliance.",
+    "paragraphs": [
+      "I'm Iqbal, based in Jakarta. I spent 5 years at Mister Aladin, an online travel agency, where I led the frontend team of up to 7 engineers from 2022. Since late 2023 I've led engineering hands-on at Koltiva, where I built about half of the LMS frontend modules and on-demand EUDR plot verification and screening end to end.",
+      "After leading teams since 2022 while still building, I'm looking for a senior frontend or full-stack role where building is the main job. Fully remote preferred, from Jakarta (UTC+7): my hours overlap EU mornings and all of APAC. On-site or hybrid in Indonesia works too.",
+      "I use Claude Code daily. Belli.id, my own store and catalog SaaS, is live and was built this way: I own the architecture, the implementation is AI-assisted."
+    ],
     "details": [
       {
         "label": "Role",
@@ -134,10 +111,24 @@
       {
         "label": "Engagement",
         "value": "Full-time or contract"
+      }
+    ],
+    "stack": [
+      {
+        "label": "Frontend",
+        "value": "Vue 2 and 3, Nuxt 2 and 3, React, TypeScript, Tailwind CSS, Web Components"
       },
       {
-        "label": "Stack",
-        "value": "Vue/Nuxt · React · TypeScript · Laravel"
+        "label": "Backend & data",
+        "value": "Laravel, Node.js, Express.js, REST, GraphQL, PostgreSQL, MySQL"
+      },
+      {
+        "label": "Testing & CI/CD",
+        "value": "Vitest, Jest, GitLab CI, Docker, Sentry"
+      },
+      {
+        "label": "Working knowledge",
+        "value": "Python (FastAPI), Redis, AWS SQS, GitHub Actions (production use, AI-assisted)"
       }
     ],
     "links": [
