@@ -68,7 +68,7 @@
       "period": "Oct 2023 – Present",
       "bullets": [
         "Built on-demand EUDR plot verification and screening alone, end to end (Laravel core API, FastAPI geospatial service, Nuxt frontend). Clients see results right after uploading their plots instead of waiting hours for the scheduled pipeline, at about 2,000 plots a minute on Google Earth Engine (estimate).",
-        "Rebuilt the EUDR shipment origin report alone on a new stack (Nuxt, Laravel core API). Saving a report takes under a minute instead of 3 to 5.",
+        "Rebuilt the EUDR shipment origin report alone on a new stack (Nuxt, Laravel core API). Creating a report now takes a user under a minute instead of 3 to 5.",
         "Took over the EUIS integration (GeoJSON, farmer and operator data) after its initial build, led it through a year of changes on the EU side, and led the upgrade from API v1 to v3.",
         "Led a team of 2 building Koltiva's Learning Management System (Nuxt 3, TypeScript) and built about 50% of its frontend modules myself.",
         "Built Koltiva's first design system from scratch as a Nuxt Layer, with components built by the UI/UX team under my review.",
