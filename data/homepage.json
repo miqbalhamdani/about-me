@@ -9,16 +9,16 @@
     "subtitle": "9+ years building travel booking platforms and enterprise SaaS with Vue, Nuxt, React and TypeScript. I led the frontend team across 4 booking products at an online travel agency, then built on-demand EUDR plot verification and screening end to end at Koltiva.",
     "proof": [
       {
-        "value": "60s → 20s",
-        "label": "Cart and checkout load time, about 67% faster · Mister Aladin"
-      },
-      {
-        "value": "10% → 70%",
-        "label": "Design-system use on hotel pages (estimate) · Mister Aladin"
+        "value": "1–2 min → <2s",
+        "label": "Product search, GraphQL to Algolia · Mister Aladin"
       },
       {
         "value": "~2,000 / min",
-        "label": "EUDR plots screened on Google Earth Engine (estimate) · Koltiva"
+        "label": "EUDR plots screened on upload (estimate) · built alone end to end · Koltiva"
+      },
+      {
+        "value": "3–5 → <1 min",
+        "label": "Time to create an EUDR shipment report · rebuilt alone · Koltiva"
       }
     ],
     "primaryCta": {

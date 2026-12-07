@@ -29,7 +29,7 @@ export function HeroSection() {
         <p className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">{hero.availability}</p>
       </div>
 
-      <ul className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-12 border-t border-outline-variant pt-12">
+      <ul className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-12 border-t border-outline-variant pt-12">
         {hero.proof.map((item) => (
           <li key={item.value}>
             <Stat label={item.label} value={item.value} />
