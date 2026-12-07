@@ -40,7 +40,8 @@
     "paragraphs": [
       "I'm Iqbal, based in Jakarta. I spent 5 years at Mister Aladin, an online travel agency, building its hotel, flight, train and activities booking products, and led its frontend team of up to 7 engineers from 2022.",
       "Since late 2023 I've led engineering hands-on at Koltiva on KoltiTrace, an EUDR traceability platform. I built about half of the LMS frontend modules, then on-demand plot verification and screening end to end: Laravel API, FastAPI geospatial service, Nuxt frontend.",
-      "Frontend is my home base. I build the backend too when the product needs it, mostly in Laravel and Node.js."
+      "Frontend is my home base. I build the backend too when the product needs it, mostly in Laravel and Node.js.",
+      "I use Claude Code daily. Belli.id, my own store and catalog SaaS, is live and was built this way: I own the architecture, the implementation is AI-assisted."
     ],
     "stack": [
       {
@@ -68,12 +69,14 @@
       "period": "Oct 2023 – Present",
       "bullets": [
         "Built on-demand EUDR plot verification and screening alone, end to end (Laravel core API, FastAPI geospatial service, Nuxt frontend). Clients see results right after uploading their plots instead of waiting hours for the scheduled pipeline, at about 2,000 plots a minute on Google Earth Engine (estimate).",
+        "On the frontend, its upload wizard sends even a 72 MB file (60,000 plots) straight from the browser to S3, checks progress every 3 seconds, and picks up the same run when the page is reopened.",
         "Rebuilt the EUDR shipment origin report alone on a new stack (Nuxt, Laravel core API). Creating a report now takes a user under a minute instead of 3 to 5.",
-        "Took over the EUIS integration (GeoJSON, farmer and operator data) after its initial build, led it through a year of changes on the EU side, and led the upgrade from API v1 to v3.",
-        "Led a team of 2 building Koltiva's Learning Management System (Nuxt 3, TypeScript) and built about 50% of its frontend modules myself.",
-        "Built Koltiva's first design system from scratch as a Nuxt Layer, with components built by the UI/UX team under my review.",
-        "Led the engineering team delivering EUDR compliance modules for 2 major European cocoa clients, after overseeing 4 squads of about 25 engineers (Q4 2023 to Q4 2024)."
-      ]
+        "Led a team of 2 building Koltiva's Learning Management System (Nuxt 3, TypeScript) and built about 50% of its frontend modules myself, on Koltiva's first design system, which I built from scratch as a Nuxt Layer (components by the UI/UX team under my review). The design system cut implementation time for repeatable frontend work by an estimated 50%.",
+        "Took over the integration with EUIS (the EU system where clients file due diligence statements) after its initial build, led it through a year of changes on the EU side and the upgrade from API v1 to v3, and built a status page that shows EUIS outages within 5 minutes.",
+        "Led the EUDR squad for 2 major European cocoa clients since 2025: reported to the clients twice a week and worked with them directly on requirements, cutting requirement confirmation from about 3–5 days to 1–2 (estimate). In a load test, the team's background processing of SAP sales orders handled 12,000 an hour against a 10,000 target."
+      ],
+      "about": "Agri-tech company. KoltiTrace, its traceability platform, helps companies prove their supply chains are deforestation-free under the EU Deforestation Regulation (EUDR).",
+      "summary": "Led engineering teams and kept building: the LMS frontend in 2024, on-demand EUDR screening end to end in 2026."
     },
     {
       "company": "Mister Aladin",
@@ -82,9 +85,10 @@
       "bullets": [
         "Led a frontend team of up to 7 engineers across the Hotel, Flight, Train and Activities booking products, through 3 CTOs in about a year and a layoff, with no major delivery misses.",
         "Raised design-system use on the hotel product's pages from about 10% to 70% (estimate) during regular feature delivery. I built most of its 25 to 30 shared Vue components myself.",
-        "Led the team building a new Nuxt 3 / Vue 3 app, its first fully TypeScript codebase, and reviewed its architecture.",
-        "Led a 2-person build of one checkout page as a Vue web component, reused in 3 legacy Laravel products to connect them to the in-house payment service."
-      ]
+        "Interviewed candidates while the team was rebuilt, held 1:1s every 2 weeks, and mentored 2 to 4 engineers.",
+        "Led a 2-person build of one checkout page as a Vue web component, reused in 3 legacy Laravel products instead of building and maintaining it 3 times, to connect them to the in-house payment service."
+      ],
+      "about": "Indonesian online travel agency: hotel, flight, train and activities booking, plus a grocery e-commerce product launched in 2020."
     },
     {
       "company": "Mister Aladin",
@@ -93,7 +97,7 @@
       "bullets": [
         "Cut cart and checkout load time on the e-commerce product from about 60s to about 20s (~67%): fewer GraphQL requests, rarely changing data cached through Vuex, and requests deferred until needed.",
         "Moved e-commerce product search from GraphQL to Algolia InstantSearch and built the new search page alone. Results come back in under 2 seconds instead of 1 to 2 minutes.",
-        "Migrated hotel and core pages from Laravel Blade to Nuxt.js (SSR) while preserving SEO visibility, with a BFF-style data layer inside Nuxt on the hotel detail page.",
+        "Migrated hotel and core pages from Laravel Blade to Nuxt.js (SSR), keeping every URL and the SEO unchanged; first load was about 2 to 3x faster afterwards (my own check, an estimate). On the hotel detail page I built a BFF-style data layer inside Nuxt.",
         "Built one reusable search bar for all 4 booking products. After the first version, each new product's search took under a day."
       ]
     },
@@ -117,7 +121,7 @@
   "hire": {
     "eyebrow": "Availability",
     "title": "Open to work.",
-    "description": "Looking for a senior frontend or full-stack role on a product team. Fully remote preferred, from Jakarta (UTC+7): my hours overlap EU mornings and all of APAC. On-site or hybrid in Indonesia works too.",
+    "description": "After leading teams since 2022 while still building, I'm looking for a senior frontend or full-stack role where building is the main job. Fully remote preferred, from Jakarta (UTC+7): my hours overlap EU mornings and all of APAC. On-site or hybrid in Indonesia works too.",
     "details": [
       {
         "label": "Role",
