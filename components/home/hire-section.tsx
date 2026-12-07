@@ -27,8 +27,9 @@ function DetailList({ items, className }: { items: LabelValue[]; className: stri
 }
 
 export function HireSection({ hire }: HireSectionProps) {
+  // Wider than the other sections on purpose: a 1200px box plus the two 80px margins.
   return (
-    <section className="px-margin-mobile md:px-margin-desktop py-section-gap max-w-max-width mx-auto" id="hire">
+    <section className="px-margin-mobile md:px-margin-desktop py-section-gap max-w-[1360px] mx-auto" id="hire">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border border-primary p-8 md:p-14">
         <div className="lg:col-span-8">
           <p className="mb-3 font-label-bold text-label-bold uppercase tracking-widest text-secondary">{hire.eyebrow}</p>
