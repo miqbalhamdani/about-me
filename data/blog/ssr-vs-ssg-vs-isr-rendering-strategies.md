@@ -5,11 +5,12 @@ seoTitle: "SSR vs SSG vs ISR: Which Rendering Strategy?"
 description: Learn how SSR, SSG, and ISR work, how they differ in freshness and server cost, and how to pick the right rendering strategy for each page.
 date: 2026-07-13
 readTime: 9 min read
-category: Engineering
+category: Frontend
 tags: [nextjs, nuxt, sveltekit, astro, rendering, performance]
 coverImage: /blog/ssr-vs-ssg-vs-isr-rendering-strategies/cover.png
 coverAlt: A visual comparison of server-side rendering, static site generation, and incremental static regeneration.
 featured: true
+relatedProjects: [procure-flow, sleep-project-indonesia]
 ---
 
 When building a modern web application with frameworks such as Next.js, Nuxt, SvelteKit, Gatsby, or Astro, one decision affects both user experience and infrastructure cost: **when should a page be rendered?**

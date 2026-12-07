@@ -26,7 +26,7 @@ type ShareLinksProps = {
 };
 
 const shareLinkClassName =
-  "flex items-center gap-3 border border-outline-variant px-4 py-2 font-label-bold text-label-bold transition-colors hover:bg-primary hover:text-on-primary";
+  "tap-target flex items-center gap-3 border border-outline-variant px-4 py-2 font-label-bold text-label-bold transition-colors hover:bg-primary hover:text-on-primary";
 
 export function ShareLinks({ slug, title, url }: ShareLinksProps) {
   const [copied, setCopied] = useState(false);

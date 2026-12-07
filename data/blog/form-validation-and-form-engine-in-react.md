@@ -5,11 +5,12 @@ seoTitle: "Form Validation vs Form Engine in React"
 description: Understand the difference between validation rules and form engines in React and learn why React Hook Form with Valibot is a lightweight, performant stack.
 date: 2026-04-16
 readTime: 6 min read
-category: Engineering
+category: Frontend
 tags: [react, nextjs, form-validation, react-hook-form, valibot]
-coverImage: /blog/form-validation-and-form-engine-in-react/cover.png
+coverImage: /blog/form-validation-and-form-engine-in-react/cover.jpg
 coverAlt: Understanding form validation and form engines in React with a modern form stack.
 featured: true
+relatedProjects: [procure-flow]
 ---
 
 When building forms in modern web apps (like React + Next.js), there are **two important concepts** that often get confused:

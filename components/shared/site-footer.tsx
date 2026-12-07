@@ -27,7 +27,7 @@ export function SiteFooter() {
           {homepageContent.footer.links.map((link) => (
             <a
               key={link.label}
-              className="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
+              className="tap-target font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"

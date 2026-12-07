@@ -5,9 +5,9 @@ seoTitle: "Multiple Git Accounts with SSH and GPG"
 description: Learn how to manage multiple Git accounts on a single machine using SSH keys, GPG signing, and conditional Git configurations.
 date: 2026-03-16
 readTime: 10 min read
-category: Web Development
+category: Tooling
 tags: [git, ssh, gpg, github, gitlab, guide]
-coverImage: /blog/multiple-git-accounts/cover.png
+coverImage: /blog/multiple-git-accounts/cover.jpg
 coverAlt: Complete Guide: Multiple Git Accounts with SSH, GPG, and Verified Commits
 featured: false
 ---

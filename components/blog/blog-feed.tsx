@@ -39,9 +39,9 @@ export function BlogFeed({ posts, categories, selectedCategory }: FeedProps & { 
 
   return (
     <section aria-label="Article feed">
-      <nav className="mb-element-gap flex gap-6 overflow-x-auto border-b border-outline-variant pb-4" aria-label="Blog categories">
+      <nav className="-mt-3 mb-element-gap flex gap-6 overflow-x-auto border-b border-outline-variant pt-3 pb-4" aria-label="Blog categories">
         <Link
-          className={`whitespace-nowrap pb-1 font-label-bold text-label-bold uppercase tracking-widest transition-colors ${
+          className={`tap-target whitespace-nowrap pb-1 font-label-bold text-label-bold uppercase tracking-widest transition-colors ${
             selectedCategory === "All" ? "border-b-2 border-primary text-primary" : "text-secondary hover:text-primary"
           }`}
           href="/blog"
@@ -50,7 +50,7 @@ export function BlogFeed({ posts, categories, selectedCategory }: FeedProps & { 
         </Link>
         {categories.map((item) => (
           <Link
-            className={`whitespace-nowrap pb-1 font-label-bold text-label-bold uppercase tracking-widest transition-colors ${
+            className={`tap-target whitespace-nowrap pb-1 font-label-bold text-label-bold uppercase tracking-widest transition-colors ${
               selectedCategory === item ? "border-b-2 border-primary text-primary" : "text-secondary hover:text-primary"
             }`}
             href={getCategoryHref(item)}
@@ -88,7 +88,7 @@ export function BlogFeed({ posts, categories, selectedCategory }: FeedProps & { 
             </h2>
             <p className="mb-6 line-clamp-3 font-body-md text-body-md text-on-surface-variant">{featured.description}</p>
             <Link
-              className="flex w-max items-center gap-1 font-label-bold text-label-bold uppercase tracking-widest text-primary hover:text-secondary"
+              className="tap-target flex w-max items-center gap-1 font-label-bold text-label-bold uppercase tracking-widest text-primary hover:text-secondary"
               href={`/blog/${featured.slug}`}
             >
               Read Article

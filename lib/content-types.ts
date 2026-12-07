@@ -146,6 +146,8 @@ export type BlogPostMeta = {
   coverImage: string;
   coverAlt: string;
   featured?: boolean;
+  /** Project slugs this article shows in practice. */
+  relatedProjects?: string[];
 };
 
 export type BlogPost = BlogPostMeta & {

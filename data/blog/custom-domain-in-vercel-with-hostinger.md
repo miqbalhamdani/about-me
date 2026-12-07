@@ -5,7 +5,7 @@ seoTitle: "Connect a Hostinger Domain to Vercel (2026)"
 description: Step-by-step guide to connecting a Hostinger domain to Vercel: add the domain in Vercel, point Hostinger nameservers to Vercel DNS, and verify the setup.
 date: 2026-03-19
 readTime: 8 min read
-category: Engineering
+category: DevOps
 tags: [vercel, hostinger, custom-domain, guide]
 coverImage: /blog/custom-domain-in-vercel-with-hostinger/cover.webp
 coverAlt: A step-by-step guide to connecting a custom domain in Vercel with Hostinger, featuring screenshots and clear instructions.

@@ -4,9 +4,9 @@ title: Build a Blog with Next.js and Notion as CMS
 description: Learn how to build a Next.js blog powered by Notion, from the initial template setup and integration to database configuration and deployment.
 date: 2026-04-02
 readTime: 10 min read
-category: Engineering
+category: Tooling
 tags: [nextjs, notion, cms, blog]
-coverImage: /blog/build-blog-with-nextjs-and-notions/cover.png
+coverImage: /blog/build-blog-with-nextjs-and-notions/cover.jpg
 coverAlt: A guide to building a blog with Next.js and Notion as a content management system.
 featured: false
 ---

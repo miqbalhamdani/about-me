@@ -111,6 +111,7 @@ function parseFrontmatter(raw: string): { meta: BlogPostMeta; content: string } 
       coverAlt: getString("coverAlt"),
       seoTitle: typeof data.seoTitle === "string" && data.seoTitle ? data.seoTitle : undefined,
       featured: typeof data.featured === "boolean" ? data.featured : false,
+      relatedProjects: Array.isArray(data.relatedProjects) ? data.relatedProjects : undefined,
     },
     content: raw.slice(match[0].length).trim(),
   };

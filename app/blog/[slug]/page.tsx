@@ -11,10 +11,9 @@ import {
   getRecommendedBlogPosts,
   renderMarkdown,
 } from "@/lib/blog";
+import { getProjectSummariesInOrder } from "@/lib/projects";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { homepageContent } from "@/lib/site-content";
-
-export const revalidate = 86400;
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -69,6 +68,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const recommendedPosts = await getRecommendedBlogPosts(post.slug, 3);
+  const relatedProjects = await getProjectSummariesInOrder(post.relatedProjects ?? []);
   const content = await renderMarkdown(post.content);
   const author = { "@type": "Person", name: siteConfig.name, url: absoluteUrl("/") };
   const date = `${post.date}T00:00:00Z`;
@@ -95,14 +95,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }}
       />
       <BlogPostViewEvent slug={post.slug} category={post.category} />
-      <Link className="mb-12 flex w-max items-center gap-2 font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary" href="/blog">
+      <Link className="tap-target mb-12 flex w-max items-center gap-2 font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary" href="/blog">
         <MaterialIcon icon="arrow_back" className="text-[16px]" />
         Articles
       </Link>
 
       <header className="mb-16">
         <div className="mb-6 flex flex-wrap gap-2">
-          <Link className="bg-primary px-3 py-1 font-label-bold text-label-sm uppercase tracking-wider text-on-primary" href={`/blog?category=${encodeURIComponent(post.category)}`}>
+          <Link className="tap-target bg-primary px-3 py-1 font-label-bold text-label-sm uppercase tracking-wider text-on-primary" href={`/blog?category=${encodeURIComponent(post.category)}`}>
             {post.category}
           </Link>
         </div>
@@ -173,6 +173,32 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </aside>
       </div>
+
+      {relatedProjects.length > 0 ? (
+        <section className="mt-section-gap">
+          <h2 className="mb-8 font-headline-lg-mobile text-headline-lg-mobile text-primary">See it in practice</h2>
+          <div className="border-t border-outline-variant divide-y divide-outline-variant">
+            {relatedProjects.map((project) => (
+              <Link
+                key={project.slug}
+                className="group -mx-4 flex flex-col justify-between gap-4 px-4 py-8 transition-colors hover:bg-surface-container-low md:flex-row md:items-center"
+                href={`/projects/${project.slug}`}
+              >
+                <div className="flex max-w-3xl flex-col gap-2">
+                  <h3 className="font-headline-lg text-[24px] font-bold leading-tight text-primary underline-offset-4 decoration-1 group-hover:underline">
+                    {project.title}
+                  </h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant">{project.description}</p>
+                </div>
+                <span className="flex shrink-0 items-center gap-1 font-label-bold text-label-bold uppercase tracking-widest text-primary">
+                  View project
+                  <MaterialIcon icon="arrow_forward" className="text-[16px]" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <aside className="mt-section-gap flex flex-col md:flex-row md:items-center justify-between gap-8 bg-primary text-on-primary p-8 md:p-12">
         <div className="max-w-2xl">

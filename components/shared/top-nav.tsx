@@ -21,7 +21,7 @@ export function TopNav() {
   return (
     <header className="top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
       <nav className="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-max-width mx-auto">
-        <Link href="/" className="whitespace-nowrap font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">
+        <Link href="/" className="tap-target whitespace-nowrap font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">
           {homepageContent.brand}
         </Link>
 
@@ -29,7 +29,7 @@ export function TopNav() {
           {navItems.map((item) => (
             <a
               key={item.label}
-              className="font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
+              className="tap-target font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
               href={item.href}
             >
               {item.label}
@@ -38,7 +38,7 @@ export function TopNav() {
 
           <a
             href={homepageContent.navCta.href}
-            className="bg-primary text-on-primary px-6 py-2 font-label-bold text-label-bold uppercase tracking-widest hover:bg-secondary transition-colors duration-300"
+            className="tap-target bg-primary text-on-primary px-6 py-2 font-label-bold text-label-bold uppercase tracking-widest hover:bg-secondary transition-colors duration-300"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -46,17 +46,17 @@ export function TopNav() {
           </a>
         </div>
 
-        <button className="xl:hidden text-primary" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+        <button className="tap-target xl:hidden text-primary" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Toggle menu">
           <MaterialIcon icon={open ? "close" : "menu"} className="text-primary" />
         </button>
       </nav>
 
       {open ? (
-        <div className="xl:hidden border-t border-outline-variant px-margin-mobile md:px-margin-desktop pb-6 flex flex-col gap-4 bg-surface-container-lowest">
+        <div className="xl:hidden border-t border-outline-variant px-margin-mobile md:px-margin-desktop pb-6 flex flex-col bg-surface-container-lowest">
           {navItems.map((item) => (
             <a
               key={`mobile-${item.label}`}
-              className="font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
+              className="py-3 font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
               href={item.href}
               onClick={() => setOpen(false)}
             >

@@ -11,8 +11,6 @@ import { ProjectGallery } from "@/components/project/project-gallery";
 import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
-export const revalidate = 86400;
-
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };

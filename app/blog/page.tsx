@@ -23,10 +23,6 @@ export const metadata: Metadata = {
   },
 };
 
-type BlogPageProps = {
-  searchParams: Promise<{ category?: string | string[] }>;
-};
-
 export default async function BlogPage() {
   const [allPosts, categories] = await Promise.all([getAllBlogPosts(), getBlogCategories()]);
   const posts = allPosts.map((post) => ({ ...post, dateLabel: formatShortBlogDate(post.date) }));
@@ -39,7 +35,7 @@ export default async function BlogPage() {
           Blog
         </h1>
         <p className="mt-6 font-body-lg text-body-lg text-on-surface-variant">
-          Practical notes on frontend engineering, product systems, and the craft of building interfaces that hold up.
+          Notes from 9 years building frontend for SaaS and travel products.
         </p>
       </header>
 

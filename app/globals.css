@@ -123,9 +123,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Gives a small link or button a 44x44px pointer target without changing
+   its size or the layout around it. */
+@utility tap-target {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    translate: -50% -50%;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* The default ring is black and disappears on a black surface. */
+.bg-primary :focus-visible {
+  outline-color: var(--color-on-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -20,7 +20,7 @@ export function HeroSection() {
             {hero.primaryCta.label}
           </a>
           <a
-            className="text-primary font-label-bold text-label-bold uppercase tracking-widest hover:underline transition-all duration-200"
+            className="tap-target text-primary font-label-bold text-label-bold uppercase tracking-widest hover:underline transition-all duration-200"
             href={hero.secondaryCta.href}
           >
             {hero.secondaryCta.label}

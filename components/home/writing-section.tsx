@@ -15,7 +15,7 @@ export function WritingSection({ posts }: WritingSectionProps) {
         title="Writing"
         action={
           <Link
-            className="flex items-center gap-1 font-label-bold text-label-bold uppercase tracking-widest text-primary hover:text-secondary transition-colors"
+            className="tap-target flex items-center gap-1 font-label-bold text-label-bold uppercase tracking-widest text-primary hover:text-secondary transition-colors"
             href="/blog"
           >
             All articles
