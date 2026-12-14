@@ -3,6 +3,8 @@
   "title": "Sleep Project Indonesia",
   "eyebrow": "Freelance",
   "subtitle": "An ecommerce website for high-quality bedding, pajamas and robes made from Japanese cotton, premium cotton and Tencel.",
+  "seoTitle": "Sleep Project Indonesia: Laravel Store",
+  "seoDescription": "Online store and back office for an Indonesian bedding brand, built alone with Laravel and Vue: catalog, cart, shipping rates, Midtrans payments and a CMS.",
   "highlight": "Built alone for a bedding brand: Laravel and Vue store, Midtrans payments, back office",
   "coverImage": "/projects/sleep-project-indonesia/hero.jpg",
   "coverAlt": "Sleep Project Indonesia storefront homepage with a Premium TENCEL bedding banner",

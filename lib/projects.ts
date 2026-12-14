@@ -18,6 +18,7 @@ async function readProjectFile(fileName: string): Promise<Project> {
 function toSummary(project: Project): ProjectSummary {
   return {
     slug: project.slug,
+    eyebrow: project.eyebrow,
     imageAlt: project.coverAlt,
     imageSrc: project.coverImage,
     tags: project.stack.slice(0, 3),

@@ -4,14 +4,17 @@ import { PageIntro } from "@/components/project/page-intro";
 import { HireClosing } from "@/components/project/project-closing";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { getProjectGroups } from "@/lib/projects";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { homepageContent } from "@/lib/site-content";
 
 const description =
   "Projects by Iqbal Hamdani: company work at Koltiva and Mister Aladin, client work and personal tools, each with its context, role and decisions.";
 
+// The page heading stays "All projects"; the search title says what kind.
+const title = "Frontend and Full-stack Projects";
+
 export const metadata: Metadata = {
-  title: "Projects",
+  title,
   description,
   alternates: {
     canonical: "/projects",
@@ -20,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/projects",
     siteName: siteConfig.name,
-    title: `Projects | ${siteConfig.name}`,
+    title: `${title} | ${siteConfig.name}`,
     description,
     images: [siteConfig.defaultOgImage],
   },
@@ -35,9 +38,38 @@ function countLabel(count: number): string {
 export default async function ProjectsPage() {
   const groups = await getProjectGroups();
   const total = groups.reduce((sum, group) => sum + group.projects.length, 0);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Projects", item: absoluteUrl("/projects") },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        itemListElement: groups
+          .flatMap((group) => group.projects)
+          .map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: project.title,
+            url: absoluteUrl(`/projects/${project.slug}`),
+          })),
+      },
+    ],
+  };
 
   return (
     <main className="antialiased">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         eyebrow={`Work · ${countLabel(total)}`}
         lead="Company work at Koltiva and Mister Aladin, client work, and tools I built on my own. Each one opens a page with the context, my role, how it works and the decisions behind it."
@@ -95,7 +127,10 @@ export default async function ProjectsPage() {
                       </p>
                     ) : null}
                   </div>
-                  <MaterialIcon icon="arrow_forward" className="hidden justify-self-end text-[20px] text-primary lg:col-span-1 lg:mt-1.5 lg:block" />
+                  {/* The icon sets its own display, so the wrapper does the hiding below 1024px. */}
+                  <span className="hidden justify-self-end text-primary lg:col-span-1 lg:mt-1.5 lg:block">
+                    <MaterialIcon icon="arrow_forward" className="text-[20px]" />
+                  </span>
                 </Link>
               </li>
             ))}

@@ -190,9 +190,10 @@
     ]
   },
   "portfolioOrder": [
-    "procure-flow",
-    "geofix",
-    "sleep-project-indonesia"
+    "eudr-on-demand-screening",
+    "shipment-origin-report",
+    "koltiva-lms",
+    "algolia-product-search"
   ],
   "footer": {
     "links": [

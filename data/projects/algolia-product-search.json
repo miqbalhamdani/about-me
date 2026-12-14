@@ -3,6 +3,8 @@
   "title": "Product Search on Algolia",
   "eyebrow": "Mister Aladin",
   "subtitle": "Moved e-commerce product search from GraphQL to Algolia InstantSearch and built the new search page alone.",
+  "seoTitle": "Product Search on Algolia InstantSearch",
+  "seoDescription": "Moved e-commerce product search from GraphQL to Algolia InstantSearch and built the new search page alone: results in under 2 seconds, not 1 to 2 minutes.",
   "highlight": "Results in under 2 seconds instead of 1–2 minutes",
   "meta": [
     { "label": "Company", "value": "Mister Aladin" },

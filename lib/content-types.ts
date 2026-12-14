@@ -130,6 +130,10 @@ export type Project = {
   /** Where the work was done: "Koltiva", "Freelance", "Personal project". */
   eyebrow: string;
   subtitle: string;
+  /** Search title, max 44 characters, when the page title alone says too little. */
+  seoTitle?: string;
+  /** Search description, 120 to 160 characters, when the subtitle is outside that range. */
+  seoDescription?: string;
   highlight?: string;
   coverImage?: string;
   coverAlt?: string;
@@ -150,6 +154,8 @@ export type Project = {
 
 export type ProjectSummary = {
   slug: string;
+  /** Where the work was done. */
+  eyebrow: string;
   imageAlt?: string;
   imageSrc?: string;
   tags: string[];

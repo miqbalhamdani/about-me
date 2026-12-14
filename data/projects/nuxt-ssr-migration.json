@@ -3,6 +3,7 @@
   "title": "Hotel Pages to Nuxt SSR",
   "eyebrow": "Mister Aladin",
   "subtitle": "Migrated hotel and core pages from Laravel Blade to Nuxt.js server-side rendering, with a BFF-style data layer on the hotel detail page.",
+  "seoTitle": "Laravel Blade to Nuxt SSR Migration",
   "highlight": "Every URL and the SEO kept; first load about 2–3x faster (estimate)",
   "meta": [
     { "label": "Company", "value": "Mister Aladin" },

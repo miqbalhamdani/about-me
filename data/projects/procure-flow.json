@@ -3,6 +3,8 @@
   "title": "ProcureFlow",
   "eyebrow": "Personal project",
   "subtitle": "Enterprise procurement and shipment management platform inspired by real-world supply chain operations.",
+  "seoTitle": "ProcureFlow: Procurement and Shipment App",
+  "seoDescription": "A procurement and shipment management platform with multi-tenant workspaces, role-based access and approval workflows, inspired by real supply chain work.",
   "highlight": "Multi-tenant workspaces, role-based access, and approval workflows",
   "coverImage": "/projects/procure-flow/dashboard.png",
   "coverAlt": "ProcureFlow procurement dashboard with purchase order and shipment totals and a status overview",

@@ -3,6 +3,7 @@
   "title": "Shipment Origin Report Rewrite",
   "eyebrow": "Koltiva",
   "subtitle": "Rebuilt a legacy EUDR shipment report end to end on Nuxt and Laravel, so creating a report now takes a user under a minute.",
+  "seoTitle": "EUDR Shipment Origin Report Rewrite",
   "highlight": "Under 1 minute to create a report, down from 3–5",
   "meta": [
     { "label": "Company", "value": "Koltiva (KoltiTrace)" },

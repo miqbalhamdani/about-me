@@ -3,6 +3,7 @@
   "title": "GeoFix",
   "eyebrow": "Personal project",
   "subtitle": "A browser tool that checks, repairs and converts plot polygons for EUDR, so non-technical users can fix broken geometry without GIS software or the terminal.",
+  "seoTitle": "GeoFix: GeoJSON and WKT Polygon Repair Tool",
   "highlight": "Runs fully in the browser: WKT, GeoJSON and KML in and out",
   "coverImage": "/projects/geofix/polygon-fixer.png",
   "coverAlt": "GeoFix Polygon Fixer: geometry input on the left, repaired output on the right, with Check, Fix and export buttons",

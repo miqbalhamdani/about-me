@@ -3,6 +3,8 @@
   "title": "Koltiva LMS",
   "eyebrow": "Koltiva",
   "subtitle": "Koltiva's learning management system, piloted internally and then opened to the core platform's users. I led a team of 2 and built about half of the frontend modules.",
+  "seoTitle": "Koltiva LMS: Learning Platform on Nuxt 3",
+  "seoDescription": "Koltiva's learning management system on Nuxt 3. I led a team of 2, built about half of the frontend modules and its design system as a Nuxt Layer.",
   "highlight": "In production in under 5 months, on a design system I built as a Nuxt Layer",
   "meta": [
     { "label": "Company", "value": "Koltiva" },

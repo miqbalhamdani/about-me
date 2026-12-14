@@ -3,6 +3,7 @@
   "title": "Shared Checkout Web Component",
   "eyebrow": "Mister Aladin",
   "subtitle": "One checkout page built as a Vue web component and reused in 3 legacy Laravel products, to connect them to the in-house payment service.",
+  "seoTitle": "Shared Checkout as a Vue Web Component",
   "highlight": "Built and maintained once instead of 3 times; I led the 2-person build",
   "meta": [
     { "label": "Company", "value": "Mister Aladin" },

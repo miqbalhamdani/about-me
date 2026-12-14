@@ -3,6 +3,8 @@
   "title": "On-demand EUDR Screening",
   "eyebrow": "Koltiva",
   "subtitle": "Plot verification and deforestation screening that runs as soon as clients upload their plots, built alone end to end: Laravel core API, FastAPI geospatial service, Nuxt frontend.",
+  "seoTitle": "On-demand EUDR Deforestation Screening",
+  "seoDescription": "On-demand EUDR plot verification and deforestation screening, built alone end to end with Laravel, FastAPI, Google Earth Engine and Nuxt.",
   "highlight": "~2,000 plots screened a minute on upload (estimate), instead of waiting hours for the scheduled pipeline",
   "meta": [
     {
