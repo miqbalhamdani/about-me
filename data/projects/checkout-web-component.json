@@ -1,0 +1,98 @@
+{
+  "slug": "checkout-web-component",
+  "title": "Shared Checkout Web Component",
+  "eyebrow": "Mister Aladin",
+  "subtitle": "One checkout page built as a Vue web component and reused in 3 legacy Laravel products, to connect them to the in-house payment service.",
+  "highlight": "Built and maintained once instead of 3 times; I led the 2-person build",
+  "meta": [
+    { "label": "Company", "value": "Mister Aladin" },
+    { "label": "Role", "value": "Led the build, wrote about 20% of the code (estimate)" },
+    { "label": "Period", "value": "Sep 2022" },
+    { "label": "Team", "value": "2 frontend engineers" },
+    { "label": "Status", "value": "Integrated into 3 products" }
+  ],
+  "results": [
+    {
+      "value": "3 products",
+      "label": "One checkout page reused in international flights, domestic flights and trains"
+    },
+    {
+      "value": "1 build",
+      "label": "Built and maintained once, in its own repository, instead of 3 times"
+    }
+  ],
+  "context": [
+    "3 products (international flights, domestic flights and trains) still ran on a legacy Laravel codebase that an outside vendor had built without shared rules or standards. Mister Aladin wanted all 3 on the payment service it had built in-house. The usual way meant building and maintaining the checkout 3 times, and building it inside the legacy project was risky."
+  ],
+  "role": [
+    "Researched the options and decided on web components.",
+    "Led the build with 1 other frontend engineer, who wrote most of the code.",
+    "Wrote about 20% of the code (estimate) and fixed issues.",
+    "Integrated the component into the 3 products together with that engineer."
+  ],
+  "how": {
+    "intro": "The checkout lives in its own repository and is installed into each Laravel app, where it is used like an HTML tag.",
+    "diagram": {
+      "label": "One Vue build · 3 host applications",
+      "nodes": [
+        { "title": "Laravel page", "detail": "Passes booking data in" },
+        {
+          "title": "<wc-checkout>",
+          "detail": "Vue custom element",
+          "emphasis": true,
+          "below": { "title": "Callbacks", "detail": "Host and component talk" }
+        },
+        { "title": "Payment service", "detail": "Built in-house" }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Build",
+        "description": "The checkout is a Vue.js app compiled to a custom element, kept in its own repository."
+      },
+      {
+        "title": "Install",
+        "description": "Each legacy Laravel app installs the component and uses it like an HTML tag, for example <wc-checkout>."
+      },
+      {
+        "title": "Pass data in",
+        "description": "The Laravel page passes in what the checkout needs: flight or train data, and user data."
+      },
+      {
+        "title": "Talk back",
+        "description": "Callbacks let the host page and the component talk to each other."
+      },
+      {
+        "title": "Pay",
+        "description": "The component connects the product to the in-house payment service."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "A risky legacy codebase",
+      "description": "The legacy code had no shared rules or standards, so building the checkout inside it was risky."
+    },
+    {
+      "title": "Build before you can test",
+      "description": "A web component has to be built before it can be tested, which slowed development."
+    },
+    {
+      "title": "Hard to debug after release",
+      "description": "The compiled component, running inside another application, is hard to debug."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Web components",
+      "why": "A browser standard that works in any framework, so one Vue.js build runs inside the legacy Laravel pages.",
+      "insteadOf": "Building and maintaining the checkout 3 times, once per product."
+    },
+    {
+      "title": "Its own repository",
+      "why": "The checkout stays outside the vendor's code.",
+      "insteadOf": "Building a checkout inside each legacy project."
+    }
+  ],
+  "stack": ["Vue", "Web Components", "Laravel", "Micro-frontend"]
+}

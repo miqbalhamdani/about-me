@@ -1,0 +1,110 @@
+{
+  "slug": "nuxt-ssr-migration",
+  "title": "Hotel Pages to Nuxt SSR",
+  "eyebrow": "Mister Aladin",
+  "subtitle": "Migrated hotel and core pages from Laravel Blade to Nuxt.js server-side rendering, with a BFF-style data layer on the hotel detail page.",
+  "highlight": "Every URL and the SEO kept; first load about 2–3x faster (estimate)",
+  "meta": [
+    { "label": "Company", "value": "Mister Aladin" },
+    { "label": "Role", "value": "Migrated the pages alone" },
+    { "label": "Team", "value": "Me, plus 1 developer on mobile layouts and DevOps on routing" }
+  ],
+  "results": [
+    {
+      "value": "~2–3x",
+      "label": "Faster first load afterwards (estimate: my own check, not a formal benchmark)"
+    },
+    {
+      "value": "0 URLs changed",
+      "label": "Laravel and Nuxt ran side by side behind per-path routing, with no redirects"
+    },
+    {
+      "value": "Same SEO",
+      "label": "Head, title and meta tags matched the old pages, and social-share previews stayed the same"
+    }
+  ],
+  "context": [
+    "Mister Aladin's homepage, general pages and hotel pages were rendered by Laravel (Blade) and already indexed by Google. The move to Nuxt.js was for maintainability, frontend scalability and load speed, without losing search visibility. So every URL had to stay exactly the same, and the SEO had to carry over unchanged, while the old and the new app ran side by side."
+  ],
+  "role": [
+    "Migrated, alone: the main homepage (which serves all products), general pages such as promo and login, and every hotel page: list, search, detail and checkout.",
+    "Connected the hotel checkout to Mister Aladin's in-house payment service.",
+    "Built a BFF-style data layer inside Nuxt for the hotel detail page.",
+    "Listed the paths to route to Nuxt; DevOps set up the load balancer. Another developer handled the mobile-responsive layouts."
+  ],
+  "how": {
+    "intro": "Both apps ran side by side. The load balancer sends each path to Laravel or to Nuxt, so no URL changes.",
+    "diagram": {
+      "label": "Laravel and Nuxt side by side · URLs unchanged",
+      "nodes": [
+        { "title": "Request", "detail": "Same URL as before" },
+        {
+          "title": "Load balancer",
+          "detail": "Routes each path",
+          "below": { "title": "Legacy Laravel", "detail": "Paths not migrated" }
+        },
+        {
+          "title": "Nuxt.js app",
+          "detail": "Renders on the server",
+          "emphasis": true,
+          "below": { "title": "After render", "detail": "Recommendations load" }
+        },
+        { "title": "Hotel APIs", "detail": "5 APIs, proxied by Nuxt" }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Route",
+        "description": "An AWS Application Load Balancer routes each path either to the legacy Laravel app or to the new Nuxt.js app."
+      },
+      {
+        "title": "Render on the server",
+        "description": "Nuxt renders the data that matters for SEO and the first view: basic hotel data on the detail page, best hotels with prices on the homepage."
+      },
+      {
+        "title": "Group the API calls",
+        "description": "On the hotel detail page, Nuxt proxies 5 hotel APIs, loads the ones the first render needs together, and reshapes them for the page."
+      },
+      {
+        "title": "Defer the rest",
+        "description": "Hotel recommendations load after the first render."
+      },
+      {
+        "title": "Check out",
+        "description": "The hotel checkout connects to the in-house payment service."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "SEO had to carry over",
+      "description": "The pages were already crawled and indexed by Google, so SEO had to carry over unchanged."
+    },
+    {
+      "title": "URLs could not change",
+      "description": "Every URL had to stay exactly the same while Laravel and Nuxt ran side by side."
+    },
+    {
+      "title": "Checkout on the new stack",
+      "description": "The hotel checkout had to connect to the payment service."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Per-path routing on the load balancer",
+      "why": "Every URL stays identical. I listed the migrated paths, and DevOps set up the routing.",
+      "insteadOf": "Changing links or adding redirects."
+    },
+    {
+      "title": "Server-render what search engines and the first view need",
+      "why": "Hotel basics, and best hotels with prices, are in the server-rendered page. That data also has to keep the old pages' meta tags.",
+      "insteadOf": "Rendering everything on the server: recommendations don't need to be in that page, so they load after the first render."
+    },
+    {
+      "title": "A BFF-style data layer inside Nuxt",
+      "why": "The hotel detail page needs 5 APIs. Proxying them through Nuxt keeps the original API URLs out of the browser, groups the calls the first render needs into one awaited step, and reshapes the responses into what the page uses.",
+      "insteadOf": "An extra service or repository in front of the APIs."
+    }
+  ],
+  "stack": ["Nuxt.js", "Vue", "Laravel", "Server-side rendering"]
+}

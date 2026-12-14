@@ -6,6 +6,7 @@ type MaterialIconProps = {
 const iconPaths: Record<string, string[]> = {
   arrow_back: ["M19 12H5", "M12 19l-7-7 7-7"],
   arrow_forward: ["M5 12h14", "M12 5l7 7-7 7"],
+  arrow_outward: ["M7 17 17 7", "M8 7h9v9"],
   alternate_email: [
     "M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8",
     "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",

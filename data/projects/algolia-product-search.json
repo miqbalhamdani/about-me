@@ -1,0 +1,78 @@
+{
+  "slug": "algolia-product-search",
+  "title": "Product Search on Algolia",
+  "eyebrow": "Mister Aladin",
+  "subtitle": "Moved e-commerce product search from GraphQL to Algolia InstantSearch and built the new search page alone.",
+  "highlight": "Results in under 2 seconds instead of 1–2 minutes",
+  "meta": [
+    { "label": "Company", "value": "Mister Aladin" },
+    { "label": "Role", "value": "Built the search frontend alone" },
+    { "label": "Team", "value": "Me on the frontend; the backend team built the data sync" }
+  ],
+  "results": [
+    {
+      "value": "1–2 min → <2s",
+      "label": "Time for a product search to return, read in the browser's Network tab"
+    },
+    {
+      "value": "Built alone",
+      "label": "The new search page: product-name search with autocomplete, category filters and pagination"
+    }
+  ],
+  "context": [
+    "Product search on Mister Aladin's e-commerce product queried GraphQL, and a search took 1 to 2 minutes to return, on a catalog of under 10K products (estimate). The fix was to take search out of the GraphQL layer: the backend team synced product data into an Algolia index, and I built a new search page that queries that index directly."
+  ],
+  "role": [
+    "Built the frontend of the new search alone, on Algolia InstantSearch.",
+    "Product-name search with autocomplete, category filters and pagination, all handled in the frontend.",
+    "The sync that sends product data from the GraphQL backend into Algolia was built by the backend team."
+  ],
+  "how": {
+    "intro": "Product data and search take separate paths. Data is synced into an index ahead of time, and the search page reads only from that index.",
+    "diagram": {
+      "label": "No GraphQL in the search path",
+      "nodes": [
+        { "title": "GraphQL backend", "detail": "Product data" },
+        { "title": "Algolia index", "detail": "Synced by backend team" },
+        { "title": "Search page", "detail": "Vue + InstantSearch", "emphasis": true },
+        { "title": "Results", "detail": "In under 2 seconds" }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Sync",
+        "description": "Product data flows from the GraphQL backend into an Algolia index. The backend team built this sync."
+      },
+      {
+        "title": "Type",
+        "description": "The shopper types a product name, and autocomplete suggests matches."
+      },
+      {
+        "title": "Query",
+        "description": "InstantSearch sends the query from the browser straight to Algolia."
+      },
+      {
+        "title": "Refine",
+        "description": "Category filters and pagination narrow the results, also handled in the frontend."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "A search took 1 to 2 minutes",
+      "description": "Every search went through GraphQL, and a result took 1 to 2 minutes to come back."
+    },
+    {
+      "title": "Query behaviour moved to the frontend",
+      "description": "With the page querying Algolia directly, search, autocomplete, filters and pagination all had to be handled in the frontend."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Query Algolia straight from the frontend",
+      "why": "With InstantSearch, searches no longer go through the slow GraphQL layer.",
+      "insteadOf": "Keeping search behind GraphQL, where a search took 1 to 2 minutes."
+    }
+  ],
+  "stack": ["Vue", "Algolia", "GraphQL", "InstantSearch"]
+}

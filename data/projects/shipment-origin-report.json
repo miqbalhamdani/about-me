@@ -1,0 +1,134 @@
+{
+  "slug": "shipment-origin-report",
+  "title": "Shipment Origin Report Rewrite",
+  "eyebrow": "Koltiva",
+  "subtitle": "Rebuilt a legacy EUDR shipment report end to end on Nuxt and Laravel, so creating a report now takes a user under a minute.",
+  "highlight": "Under 1 minute to create a report, down from 3–5",
+  "meta": [
+    { "label": "Company", "value": "Koltiva (KoltiTrace)" },
+    { "label": "Role", "value": "Built alone" },
+    { "label": "Period", "value": "Jul – Oct 2026" },
+    { "label": "Team", "value": "Solo" },
+    { "label": "Status", "value": "In production" }
+  ],
+  "results": [
+    {
+      "value": "3–5 → <1 min",
+      "label": "Time for a user to create a report, legacy module vs. the rewrite"
+    },
+    {
+      "value": "API only",
+      "label": "Every write goes through the core API; the legacy module wrote about half of its data straight to the database"
+    },
+    {
+      "value": "S3 + SSE",
+      "label": "Presigned S3 uploads and a server-sent events stream added to the core API, which had neither before"
+    }
+  ],
+  "context": [
+    "Clients had reported several times that the shipment report was unstable: creating a report failed with timeouts. The module was legacy code and hard to maintain, and about half of its flow still wrote straight to the database instead of going through an API, which made those failures more likely. Its user experience was also outdated, so clients took longer to create a report."
+  ],
+  "role": [
+    "Rebuilt the shipment origin report alone, end to end, on the new stack.",
+    "Nuxt frontend: the report form, picking plots from a table, and importing plots from an Excel file.",
+    "Laravel core API: the endpoints that save the report, add or remove its plots, run the Excel import in the background and tell the user when it is done.",
+    "Moved the legacy module's business rules into the core API, because the old code wrote to the database directly."
+  ],
+  "how": {
+    "intro": "The browser talks to one API. Long work, such as the Excel import and the report files, runs in background jobs, and the user is told when an import is done.",
+    "diagram": {
+      "label": "One API in front · long work in background jobs",
+      "nodes": [
+        {
+          "title": "Nuxt 4 frontend",
+          "detail": "Form, plot picker, import",
+          "below": { "title": "AWS S3", "detail": "Presigned Excel upload" }
+        },
+        {
+          "title": "Laravel core API",
+          "detail": "Endpoints, queue jobs",
+          "emphasis": true,
+          "below": { "title": "Notifications", "detail": "Server-sent events" }
+        },
+        { "title": "Report generator", "detail": "Existing API" },
+        { "title": "Report files", "detail": "PDF, Excel, CSV, GeoJSON" }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Fill in the report",
+        "description": "The form shows what must be filled in and what is wrong."
+      },
+      {
+        "title": "Add plots",
+        "description": "Pick plots from a table, or import them from an Excel file."
+      },
+      {
+        "title": "Upload to S3",
+        "description": "The browser checks the file against the template, then uploads it straight to S3 with a presigned URL."
+      },
+      {
+        "title": "Import in the background",
+        "description": "A queue job reads the file from S3, checks every row and adds the valid plots."
+      },
+      {
+        "title": "Notify",
+        "description": "A server-sent events stream tells the user when the import is done, on whatever page they are on."
+      },
+      {
+        "title": "Generate",
+        "description": "The core API saves the report and replies at once. Background jobs produce the PDF, Excel, CSV and GeoJSON files."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "Legacy reports had to keep working",
+      "description": "The logic had to stay correct, and reports created in the legacy module still had to work."
+    },
+    {
+      "title": "No API for this flow",
+      "description": "The legacy module wrote to the database directly, so each missing endpoint had to be built."
+    },
+    {
+      "title": "No S3 uploads or SSE yet",
+      "description": "The core API had neither presigned S3 uploads nor server-sent events."
+    },
+    {
+      "title": "Excel files from users",
+      "description": "Uploads had to be checked for wrong templates, unknown producers or plots, and rows outside the report's scope."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Server-sent events for notifications",
+      "why": "An Excel import runs in the background, and the server only needs to send messages, never receive them. The stream needs no pub/sub or WebSocket server.",
+      "insteadOf": "WebSockets with Laravel Reverb, which I tried first."
+    },
+    {
+      "title": "Excel checked in 2 places",
+      "why": "The browser checks the file against the template before uploading, so a wrong file is stopped at once. The core API stays the authority and checks every row.",
+      "insteadOf": "Failing the whole import on one bad row: valid plots are added, and the user sees which rows were skipped."
+    },
+    {
+      "title": "Only the missing endpoints built",
+      "why": "Report generation and EUIS submission kept using the existing API as it was. Where another API already had the report logic, I ported it.",
+      "insteadOf": "Rewriting every endpoint from scratch."
+    },
+    {
+      "title": "A simpler flow",
+      "why": "The core API calls the report generator directly, and a report keeps its plots in one place. The producer list is built by a background job after the save, so the save returns at once.",
+      "insteadOf": "The first architecture, where a request passed through an extra service and plots and producers were stored separately."
+    }
+  ],
+  "stack": [
+    "Nuxt 4",
+    "Laravel",
+    "AWS S3",
+    "TypeScript",
+    "AWS SQS",
+    "AWS Lambda",
+    "Redis",
+    "Server-sent events"
+  ]
+}

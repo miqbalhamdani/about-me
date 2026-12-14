@@ -82,56 +82,90 @@ export type HomepageContent = {
   footer: FooterContent;
 };
 
-export type FeatureCard = {
-  icon: string;
-  backgroundImage?: string;
-};
-
-export type UserFlowStep = {
-  step: string;
-  title: string;
-  description: string;
-};
-
 export type TextBlock = {
   title: string;
   description: string;
 };
 
-export type GalleryImage = {
-  alt: string;
-  src: string;
+export type ProjectDecision = {
+  title: string;
+  why: string;
+  /** The alternative that was set aside. Left out when none was considered. */
+  insteadOf?: string;
 };
 
+export type ProjectFigure = {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+};
+
+export type ProjectDiagramNode = {
+  title: string;
+  detail: string;
+  /** The step the project is about: drawn as a black box. */
+  emphasis?: boolean;
+  /** A side step, drawn under this one. */
+  below?: { title: string; detail: string };
+};
+
+export type ProjectDiagram = {
+  label: string;
+  /** At most 4, so the row fits the page width. */
+  nodes: ProjectDiagramNode[];
+};
+
+export type ProjectHow = {
+  intro?: string;
+  diagram?: ProjectDiagram;
+  steps: TextBlock[];
+  figures?: ProjectFigure[];
+};
+
+/** Every block after `subtitle` is optional: a project page hides what it has no content for. */
 export type Project = {
   slug: string;
   title: string;
+  /** Where the work was done: "Koltiva", "Freelance", "Personal project". */
+  eyebrow: string;
   subtitle: string;
   highlight?: string;
-  coverImage: string;
-  coverAlt: string;
-  heroImage: string;
-  demoUrl: string | null;
-  repoUrl: string | null;
-  about: string[];
+  coverImage?: string;
+  coverAlt?: string;
+  coverCaption?: string;
+  demoUrl?: string;
+  repoUrl?: string;
+  meta: LabelValue[];
+  results?: Stat[];
+  context: string[];
+  role?: string[];
+  how?: ProjectHow;
+  challenges?: TextBlock[];
+  decisions?: ProjectDecision[];
+  /** The first 3 are the tags shown on project lists. */
   stack: string[];
-  detail: {
-    featureCards: FeatureCard[];
-    userFlow: UserFlowStep[];
-    decisions: TextBlock[];
-    challenges: TextBlock[];
-    galleryImages: GalleryImage[];
-  };
+  lessons?: string;
 };
 
 export type ProjectSummary = {
   slug: string;
-  imageAlt: string;
-  imageSrc: string;
+  imageAlt?: string;
+  imageSrc?: string;
   tags: string[];
   title: string;
   description: string;
   highlight?: string;
+};
+
+export type ProjectGroup = {
+  id: string;
+  title: string;
+  /** Shown before the project count, e.g. "2023 – Present". */
+  period?: string;
+  description: string;
+  /** Project slugs, in the order they are listed. */
+  projects: string[];
 };
 
 export type BlogPostMeta = {

@@ -1,0 +1,155 @@
+{
+  "slug": "eudr-on-demand-screening",
+  "title": "On-demand EUDR Screening",
+  "eyebrow": "Koltiva",
+  "subtitle": "Plot verification and deforestation screening that runs as soon as clients upload their plots, built alone end to end: Laravel core API, FastAPI geospatial service, Nuxt frontend.",
+  "highlight": "~2,000 plots screened a minute on upload (estimate), instead of waiting hours for the scheduled pipeline",
+  "meta": [
+    {
+      "label": "Company",
+      "value": "Koltiva (KoltiTrace)"
+    },
+    {
+      "label": "Role",
+      "value": "Built alone, end to end"
+    },
+    {
+      "label": "Period",
+      "value": "2026"
+    },
+    {
+      "label": "Team",
+      "value": "Solo"
+    }
+  ],
+  "results": [
+    {
+      "value": "~2,000 / min",
+      "label": "Plots screened for deforestation on Google Earth Engine (estimate): 40 calls of 50 plots at once"
+    },
+    {
+      "value": "~3,744 / sec",
+      "label": "Plots verified in a benchmark, so 60K plots take about 16 seconds (estimate)"
+    }
+  ],
+  "context": [
+    "KoltiTrace helps companies prove their supply chains are deforestation-free under the EU Deforestation Regulation (EUDR). Before this project, plots could only be screened by the scheduled data pipeline. A plot had to be registered in the platform first, and the pipeline runs every 3 hours, so clients waited several hours to see a result. They needed it right away, at the moment they upload their plots. This project adds that path: upload a file of plots, and verification and deforestation screening start at once."
+  ],
+  "role": [
+    "Built the on-demand flow alone, end to end, across 3 codebases.",
+    "Laravel core API: the upload, the runs and the background jobs on their own AWS SQS queue.",
+    "FastAPI geospatial service: stateless verify, fix and screen endpoints.",
+    "Nuxt 4 frontend: the verification wizard, in the same app as the shipment screens."
+  ],
+  "how": {
+    "intro": "The browser talks only to the core API. The core API owns the data and the jobs, and the geospatial service only computes: it receives a batch of plots and returns results.",
+    "diagram": {
+      "label": "Runs in the background · the page polls for progress",
+      "nodes": [
+        {
+          "title": "Upload",
+          "detail": "GeoJSON straight to S3"
+        },
+        {
+          "title": "Split",
+          "detail": "Chunk files + SQS"
+        },
+        {
+          "title": "Verify and fix",
+          "detail": "FastAPI service",
+          "below": {
+            "title": "Confirm fixes",
+            "detail": "Verified again"
+          }
+        },
+        {
+          "title": "Screen",
+          "detail": "WHISP on Earth Engine",
+          "emphasis": true,
+          "below": {
+            "title": "Final check",
+            "detail": "Every plot has a result"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Upload",
+        "description": "The Nuxt wizard uploads the GeoJSON straight to S3 with a presigned URL. The core API creates a run and replies at once."
+      },
+      {
+        "title": "Split",
+        "description": "One job reads the file once and splits it into chunk files of 2,000 plots, with one SQS message per chunk."
+      },
+      {
+        "title": "Verify and fix",
+        "description": "Workers send each chunk to the geospatial service, which checks every plot and, in the same pass, repairs each one it can fix."
+      },
+      {
+        "title": "Screen",
+        "description": "Verified plots are screened in jobs of 50. Up to 40 workers run at once, each sending one call to WHISP on Google Earth Engine."
+      },
+      {
+        "title": "Finish",
+        "description": "A Redis counter tracks the chunks left. The last one starts a final check that every plot got a result."
+      },
+      {
+        "title": "Follow progress",
+        "description": "The page polls the run every 3 seconds. Closing and reopening it resumes the same run."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "No limit on upload size",
+      "description": "Users can screen as many plots as they want in one upload, so the system is built to a 60,000-plot standard and still processes more."
+    },
+    {
+      "title": "No plot may fail silently",
+      "description": "A plot that was never screened must never appear as if it had passed."
+    },
+    {
+      "title": "Results while the user waits",
+      "description": "Results have to come back while the user is still on the page, and processing has to keep going if they close the browser."
+    },
+    {
+      "title": "Earth Engine's request limit",
+      "description": "Google Earth Engine runs at most 40 requests per project at once, and rejects new ones until one of them finishes."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Follow progress by polling",
+      "why": "A run takes minutes, so a 3-second delay goes unnoticed. Each check is a quick read of one row, and a closed tab or a dropped connection just catches up on the next check.",
+      "insteadOf": "Server-sent events, which would still read the database every 2 seconds while keeping a connection open for every page."
+    },
+    {
+      "title": "Plot data stays in S3",
+      "why": "The browser uploads straight to S3, so even a 72 MB file (60K plots) never passes through the API. Plots travel as chunk files, and each queue message carries only a job ID and a file path.",
+      "insteadOf": "Plot data inside the queue messages: an SQS message holds only 256 KB."
+    },
+    {
+      "title": "One Earth Engine call of 50 plots per job",
+      "why": "A call takes about a minute whether it carries 10 plots or 50 (61 s vs 62 s). Google allows 40 calls at once per project, so 40 workers run one job each: about 2,000 plots a minute (estimate).",
+      "insteadOf": "Bigger calls: 100 plots took 139 seconds, more than twice as long."
+    },
+    {
+      "title": "No automatic retries",
+      "why": "Every chunk job counts down a shared Redis counter when it ends, finished or crashed, and a final check compares the saved results with the plots uploaded. A run with a missing result is marked failed, and the user decides when to run it again.",
+      "insteadOf": "Retrying on its own, which spends Earth Engine quota again on every attempt."
+    }
+  ],
+  "stack": [
+    "Nuxt 4",
+    "FastAPI",
+    "Google Earth Engine",
+    "Laravel",
+    "TypeScript",
+    "AWS S3",
+    "AWS SQS",
+    "AWS Lambda",
+    "Redis",
+    "MySQL"
+  ]
+}

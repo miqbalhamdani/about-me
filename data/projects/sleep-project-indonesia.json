@@ -1,16 +1,110 @@
 {
   "slug": "sleep-project-indonesia",
   "title": "Sleep Project Indonesia",
-  "subtitle": "An ecommerce website for high-quality bedding, pajamas, and robes made from Japanese cotton, premium cotton, and Tencel.",
+  "eyebrow": "Freelance",
+  "subtitle": "An ecommerce website for high-quality bedding, pajamas and robes made from Japanese cotton, premium cotton and Tencel.",
   "highlight": "Built alone for a bedding brand: Laravel and Vue store, Midtrans payments, back office",
   "coverImage": "/projects/sleep-project-indonesia/hero.jpg",
-  "coverAlt": "Sleep Project Indonesia ecommerce storefront",
-  "heroImage": "/projects/sleep-project-indonesia/hero.jpg",
-  "demoUrl": "https://sleepprojectindonesia.com/",
-  "repoUrl": "",
-  "about": [
+  "coverAlt": "Sleep Project Indonesia storefront homepage with a Premium TENCEL bedding banner",
+  "coverCaption": "The storefront homepage.",
+  "meta": [
+    {
+      "label": "Client",
+      "value": "Sleep Project Indonesia"
+    },
+    {
+      "label": "Role",
+      "value": "Built alone"
+    },
+    {
+      "label": "Period",
+      "value": "Jun 2020 – Aug 2023"
+    },
+    {
+      "label": "Team",
+      "value": "Solo"
+    }
+  ],
+  "context": [
     "Sleep Project Indonesia is an ecommerce platform for custom bedding products, built around a Laravel storefront and a back-office CMS for managing products, categories, homepage content, promos, blogs, customers, and orders.",
-    "The project handles the full customer journey from catalog browsing and product variant selection through cart management, address capture, shipping-rate calculation, payment tokenization, order creation, and member transaction history. The implementation combines server-rendered Blade pages with Vue components where the purchasing workflow needs richer interaction."
+    "The project handles the full customer journey from catalog browsing and product variant selection through cart management, address capture, shipping-rate calculation, payment tokenization, order creation, and member transaction history."
+  ],
+  "role": [
+    "Built the store and its back office alone, as paid freelance work for the brand.",
+    "Store: product catalog with variants, cart and checkout with Midtrans payments and shipping costs, promo codes and discounts, B2B ordering and a blog.",
+    "Back office: sales dashboard with charts, order and user filters, promo setup, and a homepage CMS for banners, carousel, featured products and categories.",
+    "Later rebuilt the storefront in Nuxt 2: server-side rendered product pages, multi-language (i18n), and customer accounts with order history and payment instructions."
+  ],
+  "how": {
+    "intro": "Server-rendered Blade pages, with Vue components where the purchasing workflow needs richer interaction.",
+    "steps": [
+      {
+        "title": "Discover products",
+        "description": "Customers browse homepage modules, category pages, search results, blog content, and product detail pages with SEO-friendly metadata."
+      },
+      {
+        "title": "Configure cart",
+        "description": "Customers choose product variants, optional additional items, quantities, colors, and order notes before adding items to a persistent cart."
+      },
+      {
+        "title": "Checkout",
+        "description": "The checkout flow captures customer and address details, syncs product pricing and weights, calculates shipping rates with Biteship, applies eligible promos, and creates an order."
+      },
+      {
+        "title": "Pay and track",
+        "description": "Midtrans handles payment options while member pages and admin order tools keep payment status, order status, tracking numbers, and transaction history visible."
+      }
+    ],
+    "figures": [
+      {
+        "src": "/projects/sleep-project-indonesia/product-list.jpg",
+        "alt": "Sleep Project Indonesia product list with a category sidebar, a search box and price sorting",
+        "title": "Product list",
+        "caption": "Categories, search and price sorting."
+      },
+      {
+        "src": "/projects/sleep-project-indonesia/shipping-rate.png",
+        "alt": "Checkout review step with the cart totals and a dropdown of courier services and their prices",
+        "title": "Shipping rates",
+        "caption": "Courier services and their prices, picked at checkout."
+      },
+      {
+        "src": "/projects/sleep-project-indonesia/checkout-payments.png",
+        "alt": "Midtrans payment window over the checkout page, listing virtual account banks",
+        "title": "Payment",
+        "caption": "The Midtrans payment window, here with virtual account options."
+      },
+      {
+        "src": "/projects/sleep-project-indonesia/admin-cms.png",
+        "alt": "Back office dashboard with totals, a sales chart, top users and a payment method chart",
+        "title": "Back office",
+        "caption": "Sales dashboard: totals, sales over time, top users and payment methods."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "Variant-heavy product modeling",
+      "description": "Bedding products need size, type, color, discount pricing, weight, images, and optional add-ons, so product and cart logic must keep variant data synchronized during checkout."
+    },
+    {
+      "title": "Coordinating external commerce services",
+      "description": "Payments and shipping rates depend on third-party APIs, requiring retry handling, configurable credentials, normalized courier responses, and careful order-state updates after payment callbacks."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Hybrid Laravel and Vue architecture",
+      "why": "Blade templates provide the marketing, catalog, account, and admin surfaces, while Vue components power cart, checkout, product configuration, profile, and admin controls that need client-side state."
+    },
+    {
+      "title": "Repository layer for core commerce data",
+      "why": "Products, carts, orders, categories, users, addresses, blogs, and homepage content are accessed through repositories, keeping controllers focused on request handling and workflow orchestration."
+    },
+    {
+      "title": "Server-side checkout validation",
+      "why": "The checkout controller recalculates totals from saved cart records before creating Midtrans payloads, reducing the risk of client-side price or weight tampering."
+    }
   ],
   "stack": [
     "Laravel 7",
@@ -18,90 +112,11 @@
     "PHP",
     "MySQL",
     "Vuex",
+    "Nuxt 2",
     "Bootstrap 4",
     "AdminLTE",
     "Midtrans",
     "Biteship",
     "DigitalOcean"
-  ],
-  "detail": {
-    "featureCards": [
-      {
-        "icon": "shopping_cart",
-        "backgroundImage": "/projects/sleep-project-indonesia/product-list.jpg"
-      },
-      {
-        "icon": "local_shipping",
-        "backgroundImage": "/projects/sleep-project-indonesia/shipping-rate.png"
-      },
-      {
-        "icon": "payments",
-        "backgroundImage": "/projects/sleep-project-indonesia/checkout-payments.png"
-      },
-      {
-        "icon": "admin_panel_settings",
-        "backgroundImage": "/projects/sleep-project-indonesia/admin-cms.png"
-      }
-    ],
-    "userFlow": [
-      {
-        "step": "01",
-        "title": "Discover Products",
-        "description": "Customers browse homepage modules, category pages, search results, blog content, and product detail pages with SEO-friendly metadata."
-      },
-      {
-        "step": "02",
-        "title": "Configure Cart",
-        "description": "Customers choose product variants, optional additional items, quantities, colors, and order notes before adding items to a persistent cart."
-      },
-      {
-        "step": "03",
-        "title": "Checkout",
-        "description": "The checkout flow captures customer and address details, syncs product pricing and weights, calculates shipping rates with Biteship, applies eligible promos, and creates an order."
-      },
-      {
-        "step": "04",
-        "title": "Pay and Track",
-        "description": "Midtrans handles payment options while member pages and admin order tools keep payment status, order status, tracking numbers, and transaction history visible."
-      }
-    ],
-    "decisions": [
-      {
-        "title": "Hybrid Laravel and Vue Architecture",
-        "description": "Blade templates provide the marketing, catalog, account, and admin surfaces, while Vue components power cart, checkout, product configuration, profile, and admin controls that need client-side state."
-      },
-      {
-        "title": "Repository Layer for Core Commerce Data",
-        "description": "Products, carts, orders, categories, users, addresses, blogs, and homepage content are accessed through repositories, keeping controllers focused on request handling and workflow orchestration."
-      },
-      {
-        "title": "Server-Side Checkout Validation",
-        "description": "The checkout controller recalculates totals from saved cart records before creating Midtrans payloads, reducing the risk of client-side price or weight tampering."
-      }
-    ],
-    "challenges": [
-      {
-        "title": "Variant-Heavy Product Modeling",
-        "description": "Bedding products need size, type, color, discount pricing, weight, images, and optional add-ons, so product and cart logic must keep variant data synchronized during checkout."
-      },
-      {
-        "title": "Coordinating External Commerce Services",
-        "description": "Payments and shipping rates depend on third-party APIs, requiring retry handling, configurable credentials, normalized courier responses, and careful order-state updates after payment callbacks."
-      }
-    ],
-    "galleryImages": [
-      {
-        "src": "/projects/sleep-project-indonesia/cart.png",
-        "alt": "Sleep Project Indonesia cart page"
-      },
-      {
-        "src": "/projects/sleep-project-indonesia/my-profile.png",
-        "alt": "Sleep Project Indonesia my profile page"
-      },
-      {
-        "src": "/projects/sleep-project-indonesia/product-detail.jpg",
-        "alt": "Sleep Project Indonesia product detail page"
-      }
-    ]
-  }
+  ]
 }

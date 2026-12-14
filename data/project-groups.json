@@ -1,0 +1,28 @@
+[
+  {
+    "id": "koltiva",
+    "title": "Koltiva",
+    "period": "2023 – Present",
+    "description": "Agri-tech company. KoltiTrace, its traceability platform, helps companies prove their supply chains are deforestation-free under the EU Deforestation Regulation (EUDR).",
+    "projects": ["eudr-on-demand-screening", "shipment-origin-report", "koltiva-lms"]
+  },
+  {
+    "id": "mister-aladin",
+    "title": "Mister Aladin",
+    "period": "2018 – 2023",
+    "description": "Indonesian online travel agency: hotel, flight, train and activities booking, plus a grocery e-commerce product launched in 2020.",
+    "projects": ["algolia-product-search", "nuxt-ssr-migration", "checkout-web-component"]
+  },
+  {
+    "id": "freelance",
+    "title": "Freelance",
+    "description": "Built for clients.",
+    "projects": ["sleep-project-indonesia"]
+  },
+  {
+    "id": "personal",
+    "title": "Personal projects",
+    "description": "Built on my own.",
+    "projects": ["geofix", "procure-flow"]
+  }
+]

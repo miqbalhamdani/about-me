@@ -1,80 +1,135 @@
 {
   "slug": "geofix",
   "title": "GeoFix",
-  "subtitle": "A geospatial utility for fixing polygon geometry and checking shared interior overlap.",
-  "highlight": "Runs fully in the browser: WKT, GeoJSON, and KML in and out",
+  "eyebrow": "Personal project",
+  "subtitle": "A browser tool that checks, repairs and converts plot polygons for EUDR, so non-technical users can fix broken geometry without GIS software or the terminal.",
+  "highlight": "Runs fully in the browser: WKT, GeoJSON and KML in and out",
   "coverImage": "/projects/geofix/polygon-fixer.png",
-  "coverAlt": "GeoFix Polygon Fixer",
-  "heroImage": "/projects/geofix/polygon-fixer.png",
+  "coverAlt": "GeoFix Polygon Fixer: geometry input on the left, repaired output on the right, with Check, Fix and export buttons",
+  "coverCaption": "Polygon Fixer: paste geometry on the left, get the repaired output and exports on the right.",
   "demoUrl": "https://geofix.jadigampang.com/",
-  "repoUrl": "https://github.com/miqbalhamdani/geofix/",
-  "about": [
-    "This project started from a real operational problem: broken polygon data needed to be fixed before it could be used reliably. At first, the easiest solution was manual correction, but existing tools made the process more complicated than expected. Some required WKT-to-GeoJSON conversion, some gave unclear validation errors, and others expected users to work from the terminal. GeoFix was built to make polygon repair and overlap checking simple enough for non-technical users.",
-    "GeoFix is a client-side geospatial utility for validating, repairing, converting, and visually inspecting polygon geometry. It supports WKT and GeoJSON inputs, renders polygons on an interactive map, detects common geometry issues, helps users export corrected geometry in GeoJSON, WKT, or KML format, and includes a polygon overlap checker to compare two polygons by spatial relationship, overlap area, percentage overlap, and intersection coordinates."
+  "repoUrl": "https://github.com/miqbalhamdani/geofix",
+  "meta": [
+    { "label": "Company", "value": "Personal project" },
+    { "label": "Role", "value": "Built alone" },
+    { "label": "Team", "value": "Solo" },
+    { "label": "Status", "value": "Live" }
   ],
-  "stack": [
-    "Astro 6",
-    "Turf.js",
-    "Leaflet",
-    "TypeScript",
-    "Tailwind CSS"
+  "results": [
+    {
+      "value": "0 uploads",
+      "label": "Plot geometry never leaves the browser: every check and repair runs client-side"
+    },
+    {
+      "value": "3 formats",
+      "label": "GeoJSON, WKT or KML from one paste, with no converter or terminal"
+    }
   ],
-  "detail": {
-    "featureCards": [
+  "context": [
+    "Plot polygons for EUDR submissions have to be valid geometry, and many arrive broken: rings left open, edges that cross, points in the wrong order. Fixing one by hand meant several tools, each doing part of the job. Some needed WKT converted to GeoJSON first, some returned errors only a GIS person could read, and others ran only from the terminal. GeoFix puts validation, repair, conversion and an overlap check on one page that a non-technical user can work through alone."
+  ],
+  "role": [
+    "Designed and built the app alone: the Polygon Fixer, the Overlap Checker and a KML editor.",
+    "Wrote the geometry layer on Turf.js: validation, ring orientation, self-intersection checks, area and overlap.",
+    "Built the format layer: WKT or GeoJSON in, one internal GeoJSON Feature, then GeoJSON, WKT or KML out.",
+    "Wrote the in-app guide that explains each geometry issue in plain words, including EUDR rules on holes and plot properties."
+  ],
+  "how": {
+    "intro": "Everything runs in the browser. Each input becomes one GeoJSON Feature, and every tool works from it.",
+    "diagram": {
+      "label": "Runs in the browser · nothing is uploaded",
+      "nodes": [
+        { "title": "Paste input", "detail": "WKT or GeoJSON" },
+        {
+          "title": "Normalise",
+          "detail": "One GeoJSON Feature",
+          "below": { "title": "Overlap check", "detail": "Relation, area, %" }
+        },
+        {
+          "title": "Validate & repair",
+          "detail": "Turf.js",
+          "emphasis": true,
+          "below": { "title": "Map preview", "detail": "Leaflet + OSM tiles" }
+        },
+        { "title": "Export", "detail": "GeoJSON · WKT · KML" }
+      ]
+    },
+    "steps": [
       {
-        "icon": "build",
-        "backgroundImage": "/projects/geofix/polygon-fixer.png"
+        "title": "Paste",
+        "description": "A polygon goes in as WKT or GeoJSON. The overlap check takes two."
       },
       {
-        "icon": "compare_arrows",
-        "backgroundImage": "/projects/geofix/overlap-checker.png"
+        "title": "Normalise",
+        "description": "Whatever the format, the input becomes one GeoJSON Feature."
       },
       {
-        "icon": "map",
-        "backgroundImage": "/projects/geofix/map-preview.png"
+        "title": "Validate",
+        "description": "Turf.js checks rings, orientation, self-intersections and area, and lists each problem in plain words."
       },
       {
-        "icon": "school",
-        "backgroundImage": "/projects/geofix/geometry-guide.png"
+        "title": "Repair and preview",
+        "description": "Fix Polygon applies the repairs and draws the result over OpenStreetMap, so the shape can be checked by eye."
+      },
+      {
+        "title": "Compare",
+        "description": "The overlap check reports how two polygons relate, the shared area, its percentage and the intersection coordinates."
+      },
+      {
+        "title": "Export",
+        "description": "Copy the fixed geometry, or convert it to GeoJSON, WKT or KML."
       }
     ],
-    "userFlow": [
+    "figures": [
       {
-        "step": "01",
-        "title": "Paste Geometry Input",
-        "description": "Users paste a polygon string in WKT, GeoJSON, or coordinate format into the validation or overlap checker interface."
+        "src": "/projects/geofix/overlap-checker.png",
+        "alt": "GeoFix Overlap Checker with two WKT polygons pasted side by side and a Check Overlap button",
+        "title": "Overlap Checker",
+        "caption": "Two polygons in, as WKT or GeoJSON, even one of each."
       },
       {
-        "step": "02",
-        "title": "Validate Polygons",
-        "description": "The application parses the geometry, checks validity rules, and calculates spatial relationships using geospatial processing logic."
-      },
-      {
-        "step": "03",
-        "title": "Preview on Map",
-        "description": "Valid polygons are displayed on an interactive map so users can visually inspect boundaries, intersections, and overlap areas."
-      },
-      {
-        "step": "04",
-        "title": "Export Repaired Geometry",
-        "description": "Users can copy repaired output or convert validated geometry into formats such as GeoJSON, WKT, or KML."
+        "src": "/projects/geofix/map-preview.png",
+        "alt": "GeoFix overlap result: two polygons drawn on a map, next to the overlap area, percentage and intersection coordinates",
+        "title": "Overlap result",
+        "caption": "Both polygons on the map, with the shared area, its percentage and the intersection coordinates."
       }
-    ],
-    "decisions": [
-      {
-        "title": "Geospatial Logic with Turf.js",
-        "description": "I chose Turf.js to handle core geospatial operations, including validation helpers, area calculation, overlap detection, self-intersection detection, ring orientation, and polygon repair."
-      },
-      {
-        "title": "Interactive Map Visualization",
-        "description": "I used Leaflet with OpenStreetMap tiles to provide a fast and familiar way for users to visually inspect polygon geometry directly in the browser."
-      },
-      {
-        "title": "Unified Geometry Format",
-        "description": "I normalized all supported inputs into a GeoJSON Feature internally, then formatted the result back into the user’s selected export format such as GeoJSON, WKT, or KML."
-      }
-    ],
-    "challenges": [],
-    "galleryImages": []
-  }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "Two formats, sometimes mixed",
+      "description": "Users paste WKT or GeoJSON, and the overlap check can get one of each."
+    },
+    {
+      "title": "Errors people can act on",
+      "description": "Existing tools returned unclear validation errors, so users couldn't tell what to fix."
+    },
+    {
+      "title": "No terminal, no server",
+      "description": "The people fixing plots don't use command-line tools, so every check had to run in a web page."
+    },
+    {
+      "title": "EUDR rules on top of valid GeoJSON",
+      "description": "EUDR reads only a plot's outer boundary and expects specific properties, which a generic validator doesn't check."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Turf.js, in the browser",
+      "why": "One library covers validation helpers, area, overlap, self-intersection, ring orientation and repair, with no backend to run and no plot data uploaded.",
+      "insteadOf": "A backend geometry API, which means a server to run and plot data leaving the user's machine."
+    },
+    {
+      "title": "One internal format: a GeoJSON Feature",
+      "why": "Every check and repair is written once, against one shape. Formats only matter at the edges, when parsing and exporting.",
+      "insteadOf": "Separate code paths for WKT and GeoJSON in each check."
+    },
+    {
+      "title": "Leaflet with OpenStreetMap tiles",
+      "why": "A fast, familiar map that draws GeoJSON directly and needs no API key.",
+      "insteadOf": "A commercial map SDK, with keys and usage billing."
+    }
+  ],
+  "stack": ["Astro 6", "Turf.js", "Leaflet", "TypeScript", "OpenStreetMap", "Tailwind CSS"],
+  "lessons": "I'd collect a set of real broken plot files first and test every repair rule against it, and show in the UI which issues are fixed automatically and which are only flagged."
 }

@@ -11,7 +11,17 @@ type PortfolioSectionProps = {
 export function PortfolioSection({ projects }: PortfolioSectionProps) {
   return (
     <section className="px-margin-mobile md:px-margin-desktop py-section-gap max-w-max-width mx-auto" id="portfolio">
-      <SectionHeading title="Selected Work" />
+      <SectionHeading
+        title="Selected Work"
+        action={
+          <Link
+            className="tap-target font-label-bold text-label-bold uppercase tracking-widest text-primary hover:underline"
+            href="/projects"
+          >
+            All projects
+          </Link>
+        }
+      />
       <div className="border-t border-outline-variant">
         {projects.map((project, index) => (
           <Link
@@ -42,15 +52,17 @@ export function PortfolioSection({ projects }: PortfolioSectionProps) {
                 <MaterialIcon icon="arrow_forward" className="text-[16px]" />
               </span>
             </div>
-            <div className="relative aspect-video overflow-hidden bg-surface-container-highest lg:col-span-4">
-              <Image
-                alt={project.imageAlt}
-                className="object-cover"
-                fill
-                sizes="(min-width: 1024px) 320px, 100vw"
-                src={project.imageSrc}
-              />
-            </div>
+            {project.imageSrc ? (
+              <div className="relative aspect-video overflow-hidden bg-surface-container-highest lg:col-span-4">
+                <Image
+                  alt={project.imageAlt ?? ""}
+                  className="object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                  src={project.imageSrc}
+                />
+              </div>
+            ) : null}
           </Link>
         ))}
       </div>

@@ -1,0 +1,122 @@
+{
+  "slug": "koltiva-lms",
+  "title": "Koltiva LMS",
+  "eyebrow": "Koltiva",
+  "subtitle": "Koltiva's learning management system, piloted internally and then opened to the core platform's users. I led a team of 2 and built about half of the frontend modules.",
+  "highlight": "In production in under 5 months, on a design system I built as a Nuxt Layer",
+  "meta": [
+    { "label": "Company", "value": "Koltiva" },
+    { "label": "Role", "value": "Team lead, built about 50% of the frontend modules" },
+    { "label": "Period", "value": "Feb – Jun 2024, maintained until Dec 2024" },
+    { "label": "Team", "value": "3: me, 1 frontend, 1 backend" },
+    { "label": "Status", "value": "Released June 2024" }
+  ],
+  "results": [
+    {
+      "value": "<5 months",
+      "label": "From a new repository to the first production release, on 24 June 2024"
+    },
+    {
+      "value": "~50%",
+      "label": "Of the frontend modules built by me, while leading a team of 2 engineers"
+    },
+    {
+      "value": "No sign-up",
+      "label": "Users of 2 existing applications open the LMS without registering again"
+    }
+  ],
+  "context": [
+    "Koltiva needed a learning management system to speed up onboarding of new employees and improve existing employees' knowledge, especially for staff who work directly with clients. The first pilot was internal, and employees expected to use the same login as the internal HRIS, without registering again. After the pilot, the LMS was also opened to users of the core web platform."
+  ],
+  "role": [
+    "Led a team of 1 frontend and 1 backend engineer, and met stakeholders to share progress and gather input on features.",
+    "Built about 50% of the frontend modules and maintained them after release.",
+    "Built the foundation of Koltiva's first design system as a Nuxt Layer: chose the approach, defined its structure and conventions, and integrated it into the LMS. The UI/UX team built the components, and I reviewed them.",
+    "Set up Vitest unit tests with coverage reports in the CI pipeline."
+  ],
+  "how": {
+    "intro": "A Nuxt 3 single-page app, fully in TypeScript, built on the design system layer. Login comes from the applications users already have, and large files skip the backend.",
+    "diagram": {
+      "label": "Existing logins · uploads go straight to S3",
+      "nodes": [
+        { "title": "Existing app", "detail": "HRIS or core platform" },
+        {
+          "title": "Amazon Cognito",
+          "detail": "Existing user pools",
+          "below": { "title": "First visit", "detail": "Registered automatically" }
+        },
+        {
+          "title": "LMS app",
+          "detail": "Nuxt 3 + design system",
+          "emphasis": true,
+          "below": { "title": "AWS S3", "detail": "Direct uploads via Uppy" }
+        },
+        { "title": "LMS API", "detail": "Courses, quizzes, roles" }
+      ]
+    },
+    "steps": [
+      {
+        "title": "Open the LMS",
+        "description": "An employee signed in to the HRIS clicks the LMS menu, with no second login."
+      },
+      {
+        "title": "First visit",
+        "description": "The LMS checks the Cognito user pool and registers the user automatically with a default role. It keeps only basic profile data and roles."
+      },
+      {
+        "title": "Build a course",
+        "description": "A course holds several sections, and each section holds several content items."
+      },
+      {
+        "title": "Upload media",
+        "description": "Large files such as videos go from the browser straight to S3 with presigned URLs. Uppy handles pause and resume."
+      },
+      {
+        "title": "Open it to a second application",
+        "description": "After the pilot, users of the core web platform were added the same way, through their own Cognito user pool."
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "title": "Nested course structure",
+      "description": "Course creation had nested levels: a course holds several sections, and each section holds several content items."
+    },
+    {
+      "title": "Large uploads",
+      "description": "Users upload large files, especially videos."
+    },
+    {
+      "title": "One login",
+      "description": "Employees already signed in to the HRIS expected the same login in the LMS, without registering again."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "A Nuxt Layer for the design system",
+      "why": "Applications share functions, layouts and composables as well as components.",
+      "insteadOf": "A component library only."
+    },
+    {
+      "title": "Reuse the existing Cognito user pools",
+      "why": "Users are registered automatically on their first visit, so they keep one login and the LMS stores only basic profile data and roles.",
+      "insteadOf": "A separate registration and login for the LMS."
+    },
+    {
+      "title": "Uploads straight from the browser to S3",
+      "why": "Presigned URLs, with Uppy for pause and resume: large videos do not pass through the backend, and an interrupted upload can continue.",
+      "insteadOf": "Sending the files through the backend."
+    }
+  ],
+  "stack": [
+    "Nuxt 3",
+    "TypeScript",
+    "Nuxt Layers",
+    "Pinia",
+    "Amazon Cognito",
+    "AWS S3",
+    "Uppy",
+    "Vitest",
+    "GitLab CI"
+  ]
+}

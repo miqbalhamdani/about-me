@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { homepageContent } from "@/lib/site-content";
 import type { NavItem } from "@/lib/content-types";
 
 const navItems: NavItem[] = [
-  { href: "/#portfolio", label: "Work" },
+  { href: "/projects", label: "Work" },
   { href: "/#experience", label: "Experience" },
   { href: "/blog", label: "Writing" },
   { href: "/#hire", label: "Hire" },
@@ -15,8 +16,14 @@ const navItems: NavItem[] = [
 
 const NAV_CTA_LABEL = "Download CV";
 
+/** True on the page a nav link opens and on the pages under it, e.g. /projects/geofix for /projects. */
+function isCurrent(pathname: string, href: string): boolean {
+  return !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
+}
+
 export function TopNav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="top-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
@@ -29,7 +36,8 @@ export function TopNav() {
           {navItems.map((item) => (
             <a
               key={item.label}
-              className="tap-target font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
+              aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+              className="tap-target font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary aria-[current=page]:text-primary transition-colors duration-200"
               href={item.href}
             >
               {item.label}
@@ -56,7 +64,8 @@ export function TopNav() {
           {navItems.map((item) => (
             <a
               key={`mobile-${item.label}`}
-              className="py-3 font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200"
+              aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+              className="py-3 font-label-bold text-label-bold uppercase tracking-widest text-secondary hover:text-primary aria-[current=page]:text-primary transition-colors duration-200"
               href={item.href}
               onClick={() => setOpen(false)}
             >
