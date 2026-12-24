@@ -21,14 +21,19 @@ export default async function Home() {
   );
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    jobTitle: siteConfig.role,
-    description: siteConfig.description,
-    email: `mailto:${siteConfig.email}`,
-    url: absoluteUrl("/"),
-    image: absoluteUrl("/profile.jpg"),
-    sameAs: getProfileLinks(),
+    "@graph": [
+      { "@type": "WebSite", name: siteConfig.name, url: absoluteUrl("/") },
+      {
+        "@type": "Person",
+        name: siteConfig.name,
+        jobTitle: siteConfig.role,
+        description: siteConfig.description,
+        email: `mailto:${siteConfig.email}`,
+        url: absoluteUrl("/"),
+        image: absoluteUrl("/profile.jpg"),
+        sameAs: getProfileLinks(),
+      },
+    ],
   };
 
   return (

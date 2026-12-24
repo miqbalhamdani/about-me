@@ -39,7 +39,7 @@ To allow your app to access Notion data, you need to create an integration.
 	- Select your workspace
 4. Click **Create**
 5. Copy the **Internal Integration Secret** (you’ll use this later)
-![](/blog/build-blog-with-nextjs-and-notions/screenshot-1.png)
+![Notion integration settings with the integration name and the internal integration secret](/blog/build-blog-with-nextjs-and-notions/screenshot-1.png)
 ## Step 3: Create a Database in Notion
 Next, create a database that will store your blog posts.
 ### 1. Create a new page
@@ -58,12 +58,12 @@ Next, create a database that will store your blog posts.
 	- Column names should match exactly (case-sensitive depending on your code)
 	- `Slug` must be unique for each post
 	- Only posts with `Published = true` should be displayed
-![](/blog/build-blog-with-nextjs-and-notions/screenshot-2.png)
+![Notion database of blog posts with Image, Title, Slug, Published and Date columns](/blog/build-blog-with-nextjs-and-notions/screenshot-2.png)
 ### 4. Get Data Source ID
 1. Go to **Settings → Manage data sources**
 2. Copy the **Data Source ID**
 You’ll use this ID to fetch posts from Notion.
-![](/blog/build-blog-with-nextjs-and-notions/screenshot-3.png)
+![Manage data sources menu in Notion with the Copy data source ID option](/blog/build-blog-with-nextjs-and-notions/screenshot-3.png)
 ## Step 4: Connect Database to Your Integration
 Now, connect your database with the integration you created earlier.
 1. Open your **Database – Inline** page (not just the page, but the database itself)
@@ -72,7 +72,7 @@ Now, connect your database with the integration you created earlier.
 4. Search for your integration name (e.g. *Blog Post*)
 5. Select it
 Now your integration can access the database.
-![](/blog/build-blog-with-nextjs-and-notions/screenshot-4.png)
+![Notion page menu open on Connections, with the Blog Post integration connected](/blog/build-blog-with-nextjs-and-notions/screenshot-4.png)
 ## Step 5: Update the Template to Use Notion
 The template originally uses **Wisp CMS**, so we need to switch it to Notion.
 ### Option 1: Follow code changes

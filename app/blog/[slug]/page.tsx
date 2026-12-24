@@ -72,18 +72,31 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const content = await renderMarkdown(post.content);
   const author = { "@type": "Person", name: siteConfig.name, url: absoluteUrl("/") };
   const date = `${post.date}T00:00:00Z`;
+  const postUrl = absoluteUrl(`/blog/${post.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    image: absoluteUrl(post.coverImage),
-    datePublished: date,
-    dateModified: date,
-    keywords: post.tags,
-    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-    author,
-    publisher: author,
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+          { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+        ],
+      },
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        image: absoluteUrl(post.coverImage),
+        datePublished: date,
+        dateModified: date,
+        keywords: post.tags,
+        mainEntityOfPage: postUrl,
+        author,
+        publisher: author,
+      },
+    ],
   };
 
   return (

@@ -7,12 +7,12 @@ date: 2026-03-19
 readTime: 8 min read
 category: DevOps
 tags: [vercel, hostinger, custom-domain, guide]
-coverImage: /blog/custom-domain-in-vercel-with-hostinger/cover.webp
+coverImage: /blog/custom-domain-in-vercel-with-hostinger/cover.jpg
 coverAlt: A step-by-step guide to connecting a custom domain in Vercel with Hostinger, featuring screenshots and clear instructions.
 featured: false
 ---
 
-### **💡 Before You Start (Optional)**
+## 💡 Before You Start (Optional)
 
 If you haven’t purchased a domain yet, you can use Hostinger. They often provide affordable pricing, and you can get **up to 20% discount** using this referral link:
 
@@ -26,11 +26,11 @@ If you haven’t purchased a domain yet, you can use Hostinger. They often provi
 2. Navigate to **Settings → Domains**
 3. Click **Add Existing Domain**
 4. Enter your domain name and click **Save**
-  ![](/blog/custom-domain-in-vercel-with-hostinger/domain-name.png)
+  ![Add Domain dialog in Vercel with the domain entered and Production selected](/blog/custom-domain-in-vercel-with-hostinger/domain-name.png)
    
    After adding the domain, you’ll see a warning message: **“Invalid Configuration”**. Click **Learn More**, and Vercel will show you two nameservers.
     
-    ![](/blog/custom-domain-in-vercel-with-hostinger/nameservers.png)
+    ![Vercel Domains page showing Invalid Configuration and the two Vercel nameservers](/blog/custom-domain-in-vercel-with-hostinger/nameservers.png)
     
     Copy these nameservers — you’ll need them in the next step.
     
@@ -42,7 +42,7 @@ If you haven’t purchased a domain yet, you can use Hostinger. They often provi
 2. Go to **Domains → Domain Portfolio → Manage**
 3. Open the **DNS / Nameservers** settings
     
-    ![](/blog/custom-domain-in-vercel-with-hostinger/dns-nameservers.png)
+    ![Hostinger Domain Overview page with the DNS/Nameservers box highlighted](/blog/custom-domain-in-vercel-with-hostinger/dns-nameservers.png)
     
 
 ### ⚠️ Important Notes:
@@ -55,7 +55,7 @@ If you haven’t purchased a domain yet, you can use Hostinger. They often provi
 
 Replace your current nameservers with Vercel’s and  Save the changes.
 
-![](/blog/custom-domain-in-vercel-with-hostinger/change-nameservers.png)
+![Hostinger DNS / Nameservers page with the Change Nameservers button](/blog/custom-domain-in-vercel-with-hostinger/change-nameservers.png)
 
 ```
 ns1.vercel-dns.com
@@ -68,7 +68,7 @@ ns2.vercel-dns.com
 1. Go back to Vercel
 2. Click **Refresh** on the domain status
 
-![](/blog/custom-domain-in-vercel-with-hostinger/verify-setup.png)
+![Domain row in Vercel showing a blue check and the Refresh button](/blog/custom-domain-in-vercel-with-hostinger/verify-setup.png)
 
 Once propagation is complete, the status will change to **Valid Configuration**, and your domain will be connected 🎉.
 

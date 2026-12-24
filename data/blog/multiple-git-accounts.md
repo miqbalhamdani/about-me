@@ -48,7 +48,7 @@ Host gitlab.com
   IdentitiesOnly yes
 ```
 
-![](/blog/multiple-git-accounts/ssh-config.png)
+![SSH config file in VS Code with one Host block per Git account](/blog/multiple-git-accounts/ssh-config.png)
 
 ## 4. Add public keys to platforms
 
@@ -62,12 +62,16 @@ Add to:
 * GitHub → Settings → SSH Keys
 * GitLab → Preferences → SSH Keys
 
+![GitHub form for adding a new SSH key](/blog/multiple-git-accounts/list-keys.png)
+
 ## 5. Test connection
 
 ```bash
 ssh -T git@github.com
 ssh -T git@gitlab.com
 ```
+
+![Terminal output of ssh -T git@github.com confirming authentication](/blog/multiple-git-accounts/export-keys.png)
 
 ## ✍️ PART 2: Generate 2 GPG Keys (Signing)
 
@@ -106,7 +110,7 @@ sec   rsa4096/XYZ9876543210
 uid   [ultimate] user-gitlab@mail.com
 ```
 
-![](/blog/multiple-git-accounts/list-keys.png)
+![Output of gpg --list-secret-keys with one key per email](/blog/multiple-git-accounts/github-gpg.png)
 
 👉 Save both KEY IDs:
 * GitHub → `ABC1234567890`
@@ -119,14 +123,12 @@ gpg --armor --export ABC1234567890
 gpg --armor --export XYZ9876543210
 ```
 
-![](/blog/multiple-git-accounts/export-keys.png)
+![Output of gpg --armor --export starting a PGP public key block](/blog/multiple-git-accounts/conditional-include.png)
 
 ## 5. Add to platforms
 
 * GitHub → Settings → GPG Keys
 * GitLab → Preferences → GPG Keys
-
-![](/blog/multiple-git-accounts/github-gpg.png)
 
 ## ⚙️ PART 3: Git Config Per Workspace (IMPORTANT)
 
@@ -170,8 +172,6 @@ Add:
   path = ~/.gitconfig-gitlab
 ```
 
-![](/blog/multiple-git-accounts/conditional-include.png)
-
 My Folder Structure
 ```text
 ~
@@ -183,7 +183,7 @@ My Folder Structure
 |   |-- repository_d
 ```
 
-![](/blog/multiple-git-accounts/folder-structure.png)
+![Git config file with an includeIf block per workspace folder](/blog/multiple-git-accounts/folder-structure.png)
 
 ## 3. Verify
 
@@ -193,7 +193,7 @@ git config user.email
 git config user.signingkey
 ```
 
-![](/blog/multiple-git-accounts/verify-config.png)
+![Terminal showing git config user.email inside a repository](/blog/multiple-git-accounts/verify-config.png)
 
 ## 4. Activate (Important ⚠️)
 
@@ -201,4 +201,4 @@ git config user.signingkey
 git config --global commit.gpgsign true
 ```
 
-![](/blog/multiple-git-accounts/enable-signing.png)
+![GitHub commit list with a Verified badge on a signed commit](/blog/multiple-git-accounts/enable-signing.png)
